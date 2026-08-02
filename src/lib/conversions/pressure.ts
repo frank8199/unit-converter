@@ -1,0 +1,66 @@
+import type { ConversionCategory } from "./types";
+
+export const pressureCategory: ConversionCategory = {
+  id: "pressure",
+  name: "Pressure",
+  description:
+    "Convert between PSI, bar, kPa, and MPa. Common for tire pressure and engineering.",
+  icon: "gauge-circle",
+  sceneId: "automotive",
+  pairs: [
+    {
+      id: "psi-to-bar",
+      from: { symbol: "PSI", name: "Pounds per Square Inch", system: "imperial" },
+      to: { symbol: "bar", name: "Bar", system: "metric" },
+      formula: "1 PSI = 0.0689476 bar",
+      factor: 0.06894757293168,
+      type: "linear",
+      quickPresets: [14.5, 30, 32, 35, 40, 60, 100],
+    },
+    {
+      id: "psi-to-kpa",
+      from: { symbol: "PSI", name: "Pounds per Square Inch", system: "imperial" },
+      to: { symbol: "kPa", name: "Kilopascals", system: "metric" },
+      formula: "1 PSI = 6.89476 kPa",
+      factor: 6.894757293168,
+      type: "linear",
+      quickPresets: [14.5, 30, 32, 35, 40, 100],
+    },
+    {
+      id: "bar-to-psi",
+      from: { symbol: "bar", name: "Bar", system: "metric" },
+      to: { symbol: "PSI", name: "Pounds per Square Inch", system: "imperial" },
+      formula: "1 bar = 14.5038 PSI",
+      factor: 1 / 0.06894757293168,
+      type: "linear",
+      quickPresets: [1, 2, 2.2, 2.5, 3, 5, 10],
+    },
+    {
+      id: "kpa-to-psi",
+      from: { symbol: "kPa", name: "Kilopascals", system: "metric" },
+      to: { symbol: "PSI", name: "Pounds per Square Inch", system: "imperial" },
+      formula: "1 kPa = 0.145038 PSI",
+      factor: 1 / 6.894757293168,
+      type: "linear",
+      quickPresets: [100, 200, 220, 250, 300, 500],
+    },
+    {
+      id: "mpa-to-psi",
+      from: { symbol: "MPa", name: "Megapascals", system: "metric" },
+      to: { symbol: "PSI", name: "Pounds per Square Inch", system: "imperial" },
+      formula: "1 MPa = 145.038 PSI",
+      factor: 1000 / 6.894757293168,
+      type: "linear",
+      quickPresets: [1, 5, 10, 20, 50],
+    },
+    {
+      id: "psi-to-mpa",
+      from: { symbol: "PSI", name: "Pounds per Square Inch", system: "imperial" },
+      to: { symbol: "MPa", name: "Megapascals", system: "metric" },
+      formula: "1 PSI = 0.00689476 MPa",
+      factor: 6.894757293168 / 1000,
+      type: "linear",
+      quickPresets: [100, 500, 1000, 3000, 5000],
+    },
+  ],
+};

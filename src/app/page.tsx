@@ -1,65 +1,134 @@
-import Image from "next/image";
+import Link from "next/link";
+import { siteConfig, sceneCategories } from "@/lib/site-config";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+const popularConversions = [
+  { href: "/length/feet-to-meters", label: "Feet to Meters" },
+  { href: "/length/inches-to-cm", label: "Inches to cm" },
+  { href: "/length/cm-to-inches", label: "cm to Inches" },
+  { href: "/length/meters-to-feet", label: "Meters to Feet" },
+  { href: "/weight/pounds-to-kg", label: "Pounds to kg" },
+  { href: "/weight/kg-to-pounds", label: "kg to Pounds" },
+  { href: "/weight/ounces-to-grams", label: "Ounces to Grams" },
+  { href: "/weight/stone-to-kg", label: "Stone to kg" },
+  { href: "/temperature/fahrenheit-to-celsius", label: "°F to °C" },
+  { href: "/temperature/celsius-to-fahrenheit", label: "°C to °F" },
+  { href: "/volume/cups-to-ml", label: "Cups to ml" },
+  { href: "/volume/us-gallons-to-litres", label: "Gallons (US) to Liters" },
+  { href: "/volume/tablespoons-to-ml", label: "Tablespoons to ml" },
+  { href: "/volume/fluid-ounces-to-ml", label: "fl oz to ml" },
+];
+
+const sceneIconMap: Record<string, React.ReactNode> = {
+  utensils: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+    </svg>
+  ),
+  plane: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+    </svg>
+  ),
+  wrench: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+    </svg>
+  ),
+  heart: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  ),
+  car: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.7-3.6a1 1 0 00-.8-.4H5.24a2 2 0 00-1.8 1.1l-.8 1.63A6 6 0 002 8.36V16h4" /><circle cx="6.5" cy="16.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" />
+    </svg>
+  ),
+  printer: (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" /><path d="M6 9V3a1 1 0 011-1h10a1 1 0 011 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" />
+    </svg>
+  ),
+};
+
+const colorBorderMap: Record<string, string> = {
+  orange: "border-orange-200 hover:border-orange-400 dark:border-orange-800 dark:hover:border-orange-500",
+  blue: "border-blue-200 hover:border-blue-400 dark:border-blue-800 dark:hover:border-blue-500",
+  green: "border-green-200 hover:border-green-400 dark:border-green-800 dark:hover:border-green-500",
+  red: "border-red-200 hover:border-red-400 dark:border-red-800 dark:hover:border-red-500",
+  slate: "border-slate-200 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500",
+  purple: "border-purple-200 hover:border-purple-400 dark:border-purple-800 dark:hover:border-purple-500",
+};
+
+const colorBgMap: Record<string, string> = {
+  orange: "bg-orange-50 text-orange-700 dark:bg-orange-950 dark:text-orange-300",
+  blue: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
+  green: "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300",
+  red: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
+  slate: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+  purple: "bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300",
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+      {/* Hero */}
+      <section className="text-center mb-12 sm:mb-16">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          {siteConfig.tagline}
+        </h1>
+        <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
+          {siteConfig.description}
+        </p>
+      </section>
+
+      {/* Scene Categories */}
+      <section className="mb-12 sm:mb-16">
+        <h2 className="text-xl font-semibold mb-6">Choose a Scene</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {sceneCategories.map((scene) => (
+            <Link key={scene.id} href={`/${scene.id}`}>
+              <Card
+                className={`border-2 transition-colors cursor-pointer h-full ${colorBorderMap[scene.color] || ""}`}
+              >
+                <CardHeader className="pb-2">
+                  <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center mb-2 ${colorBgMap[scene.color] || ""}`}
+                  >
+                    {sceneIconMap[scene.icon]}
+                  </div>
+                  <CardTitle className="text-base">{scene.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>{scene.description}</CardDescription>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Popular Conversions */}
+      <section>
+        <h2 className="text-xl font-semibold mb-6">Popular Conversions</h2>
+        <div className="flex flex-wrap gap-2">
+          {popularConversions.map((conv) => (
+            <Link key={conv.href} href={conv.href}>
+              <Button variant="outline" size="sm" className="h-9">
+                {conv.label}
+              </Button>
+            </Link>
+          ))}
         </div>
-      </main>
+      </section>
     </div>
   );
 }
