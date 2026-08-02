@@ -4,8 +4,13 @@ import { useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-export default function ContactForm() {
+interface ContactFormProps {
+  dict: Dictionary;
+}
+
+export default function ContactForm({ dict }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -22,13 +27,9 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div className="rounded-lg border bg-muted/50 p-6 text-center">
-        <p className="font-medium text-foreground">Message sent!</p>
+        <p className="font-medium text-foreground">{dict.contact.sentTitle}</p>
         <p className="text-sm text-muted-foreground mt-1">
-          Your email client should open. If not, email us directly at{" "}
-          <a href="mailto:hello@convertlive.com" className="underline hover:text-foreground">
-            hello@convertlive.com
-          </a>
-          .
+          {dict.contact.sentBody.replace("{email}", "hello@convertlive.com")}
         </p>
       </div>
     );
@@ -38,7 +39,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
       <div className="space-y-1.5">
         <label htmlFor="name" className="text-sm font-medium text-foreground">
-          Name
+          {dict.contact.nameLabel}
         </label>
         <Input
           id="name"
@@ -46,12 +47,12 @@ export default function ContactForm() {
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Your name"
+          placeholder={dict.contact.namePlaceholder}
         />
       </div>
       <div className="space-y-1.5">
         <label htmlFor="email" className="text-sm font-medium text-foreground">
-          Email
+          {dict.contact.emailLabel}
         </label>
         <Input
           id="email"
@@ -59,23 +60,23 @@ export default function ContactForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
+          placeholder={dict.contact.emailPlaceholder}
         />
       </div>
       <div className="space-y-1.5">
         <label htmlFor="message" className="text-sm font-medium text-foreground">
-          Message
+          {dict.contact.messageLabel}
         </label>
         <Textarea
           id="message"
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us what's on your mind..."
+          placeholder={dict.contact.messagePlaceholder}
           rows={5}
         />
       </div>
-      <Button type="submit">Send</Button>
+      <Button type="submit">{dict.contact.send}</Button>
     </form>
   );
 }

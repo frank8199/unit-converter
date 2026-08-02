@@ -6,7 +6,7 @@ export const areaCategory: ConversionCategory = {
   description:
     "Convert between square inches, square feet, acres and square centimeters, square meters, hectares.",
   icon: "grid",
-  sceneId: "diy",
+  sceneIds: ["diy"],
   pairs: [
     {
       id: "square-inches-to-sq-cm",

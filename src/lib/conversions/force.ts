@@ -1,0 +1,66 @@
+import type { ConversionCategory } from "./types";
+
+export const forceCategory: ConversionCategory = {
+  id: "force",
+  name: "Force",
+  description:
+    "Convert between newtons, pound-force, and kilonewtons. Used in physics, engineering, and material testing.",
+  icon: "weight",
+  sceneIds: ["diy", "automotive"],
+  pairs: [
+    {
+      id: "n-to-lbf",
+      from: { symbol: "N", name: "Newtons", system: "metric" },
+      to: { symbol: "lbf", name: "Pound-force", system: "imperial" },
+      formula: "1 N = 0.224809 lbf",
+      factor: 0.224808943,
+      type: "linear",
+      quickPresets: [1, 10, 50, 100, 500, 1000],
+    },
+    {
+      id: "lbf-to-n",
+      from: { symbol: "lbf", name: "Pound-force", system: "imperial" },
+      to: { symbol: "N", name: "Newtons", system: "metric" },
+      formula: "1 lbf = 4.44822 N",
+      factor: 4.4482216,
+      type: "linear",
+      quickPresets: [1, 10, 50, 100, 250, 500],
+    },
+    {
+      id: "kn-to-lbf",
+      from: { symbol: "kN", name: "Kilonewtons", system: "metric" },
+      to: { symbol: "lbf", name: "Pound-force", system: "imperial" },
+      formula: "1 kN = 224.809 lbf",
+      factor: 224.808943,
+      type: "linear",
+      quickPresets: [1, 5, 10, 25, 50, 100],
+    },
+    {
+      id: "lbf-to-kn",
+      from: { symbol: "lbf", name: "Pound-force", system: "imperial" },
+      to: { symbol: "kN", name: "Kilonewtons", system: "metric" },
+      formula: "1 lbf = 0.00444822 kN",
+      factor: 0.0044482216,
+      type: "linear",
+      quickPresets: [100, 500, 1000, 5000, 10000],
+    },
+    {
+      id: "n-to-kn",
+      from: { symbol: "N", name: "Newtons", system: "metric" },
+      to: { symbol: "kN", name: "Kilonewtons", system: "metric" },
+      formula: "1 kN = 1000 N",
+      factor: 0.001,
+      type: "linear",
+      quickPresets: [100, 500, 1000, 5000, 10000],
+    },
+    {
+      id: "kn-to-n",
+      from: { symbol: "kN", name: "Kilonewtons", system: "metric" },
+      to: { symbol: "N", name: "Newtons", system: "metric" },
+      formula: "1 kN = 1000 N",
+      factor: 1000,
+      type: "linear",
+      quickPresets: [1, 5, 10, 25, 50, 100],
+    },
+  ],
+};

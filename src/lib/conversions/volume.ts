@@ -6,7 +6,7 @@ export const volumeCategory: ConversionCategory = {
   description:
     "Convert between teaspoons, tablespoons, cups, pints, quarts, gallons and milliliters, liters. Includes both US and UK variants.",
   icon: "beaker",
-  sceneId: "cooking",
+  sceneIds: ["cooking"],
   pairs: [
     {
       id: "teaspoons-to-ml",

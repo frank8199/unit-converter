@@ -6,7 +6,7 @@ export const temperatureCategory: ConversionCategory = {
   description:
     "Convert between Fahrenheit and Celsius. Temperature uses a non-linear formula — not just simple multiplication.",
   icon: "thermometer",
-  sceneId: "cooking",
+  sceneIds: ["cooking"],
   pairs: [
     {
       id: "fahrenheit-to-celsius",

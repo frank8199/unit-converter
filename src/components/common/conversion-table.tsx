@@ -1,28 +1,36 @@
 import { doConvert } from "@/lib/conversions/types";
 import { formatNumber } from "@/lib/utils";
 import type { ConversionPair } from "@/lib/conversions/types";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
 interface ConversionTableProps {
   pair: ConversionPair;
+  dict: Dictionary;
 }
 
 const tablePresets = Array.from({ length: 100 }, (_, i) => i + 1);
 
-export default function ConversionTable({ pair }: ConversionTableProps) {
+export default function ConversionTable({ pair, dict }: ConversionTableProps) {
   return (
     <div>
       <h2 className="text-lg font-semibold mb-4">
-        {pair.from.name} to {pair.to.name} Quick Reference
+        {dict.table.title
+          .replace("{from}", pair.from.name)
+          .replace("{to}", pair.to.name)}
       </h2>
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-muted/50">
-              <th className="px-4 py-2.5 text-left font-medium">
-                {pair.from.name} ({pair.from.symbol})
+              <th className="px-4 py-2.5 text-start font-medium">
+                {dict.table.colFrom
+                  .replace("{from}", pair.from.name)
+                  .replace("{fromSymbol}", pair.from.symbol)}
               </th>
-              <th className="px-4 py-2.5 text-left font-medium">
-                {pair.to.name} ({pair.to.symbol})
+              <th className="px-4 py-2.5 text-start font-medium">
+                {dict.table.colTo
+                  .replace("{to}", pair.to.name)
+                  .replace("{toSymbol}", pair.to.symbol)}
               </th>
             </tr>
           </thead>

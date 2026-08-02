@@ -1,0 +1,66 @@
+import type { ConversionCategory } from "./types";
+
+export const frequencyCategory: ConversionCategory = {
+  id: "frequency",
+  name: "Frequency",
+  description:
+    "Convert between hertz, kilohertz, megahertz, and gigahertz. Common for radio, processors, and wave physics.",
+  icon: "radio",
+  sceneIds: ["office"],
+  pairs: [
+    {
+      id: "hz-to-khz",
+      from: { symbol: "Hz", name: "Hertz", system: "metric" },
+      to: { symbol: "kHz", name: "Kilohertz", system: "metric" },
+      formula: "1 Hz = 0.001 kHz",
+      factor: 0.001,
+      type: "linear",
+      quickPresets: [1, 50, 60, 100, 440, 1000, 20000],
+    },
+    {
+      id: "khz-to-mhz",
+      from: { symbol: "kHz", name: "Kilohertz", system: "metric" },
+      to: { symbol: "MHz", name: "Megahertz", system: "metric" },
+      formula: "1 kHz = 0.001 MHz",
+      factor: 0.001,
+      type: "linear",
+      quickPresets: [1, 100, 500, 1000, 2000, 5000],
+    },
+    {
+      id: "mhz-to-ghz",
+      from: { symbol: "MHz", name: "Megahertz", system: "metric" },
+      to: { symbol: "GHz", name: "Gigahertz", system: "metric" },
+      formula: "1 MHz = 0.001 GHz",
+      factor: 0.001,
+      type: "linear",
+      quickPresets: [1, 100, 500, 1000, 2400, 3500, 5000],
+    },
+    {
+      id: "khz-to-hz",
+      from: { symbol: "kHz", name: "Kilohertz", system: "metric" },
+      to: { symbol: "Hz", name: "Hertz", system: "metric" },
+      formula: "1 kHz = 1000 Hz",
+      factor: 1000,
+      type: "linear",
+      quickPresets: [1, 10, 50, 100, 440],
+    },
+    {
+      id: "mhz-to-khz",
+      from: { symbol: "MHz", name: "Megahertz", system: "metric" },
+      to: { symbol: "kHz", name: "Kilohertz", system: "metric" },
+      formula: "1 MHz = 1000 kHz",
+      factor: 1000,
+      type: "linear",
+      quickPresets: [1, 10, 100, 500, 1000],
+    },
+    {
+      id: "ghz-to-mhz",
+      from: { symbol: "GHz", name: "Gigahertz", system: "metric" },
+      to: { symbol: "MHz", name: "Megahertz", system: "metric" },
+      formula: "1 GHz = 1000 MHz",
+      factor: 1000,
+      type: "linear",
+      quickPresets: [1, 2.4, 3.5, 5, 10, 100],
+    },
+  ],
+};

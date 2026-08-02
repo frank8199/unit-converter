@@ -2,38 +2,45 @@ import type { MetadataRoute } from "next";
 import { getAllPairs } from "@/lib/conversions/registry";
 import { sceneCategories } from "@/lib/site-config";
 import { conversionRegistry } from "@/lib/conversions/registry";
+import { locales } from "./[lang]/dictionaries";
+import { alternatesLanguages } from "@/lib/i18n-utils";
+
+function sitemapEntry(
+  path: string,
+  priority: number,
+  changeFrequency: "weekly" | "monthly",
+): MetadataRoute.Sitemap {
+  return locales.map((lang) => ({
+    url: `https://convertlive.com/${lang}${path}`,
+    lastModified: new Date(),
+    changeFrequency,
+    priority,
+    alternates: {
+      languages: alternatesLanguages(path),
+    },
+  }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://convertlive.com";
+  const entries: MetadataRoute.Sitemap = [];
 
-  const staticPages = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-  ];
+  entries.push(...sitemapEntry("", 1, "weekly"));
+  entries.push(...sitemapEntry("/about", 0.3, "monthly"));
+  entries.push(...sitemapEntry("/contact", 0.3, "monthly"));
+  entries.push(...sitemapEntry("/privacy", 0.3, "monthly"));
+  entries.push(...sitemapEntry("/terms", 0.3, "monthly"));
 
-  const scenePages = sceneCategories.map((s) => ({
-    url: `${baseUrl}/${s.id}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
+  for (const s of sceneCategories) {
+    entries.push(...sitemapEntry(`/${s.id}`, 0.7, "weekly"));
+  }
 
-  const categoryPages = conversionRegistry.map((c) => ({
-    url: `${baseUrl}/${c.id}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
+  for (const c of conversionRegistry) {
+    entries.push(...sitemapEntry(`/${c.id}`, 0.8, "weekly"));
+  }
 
-  const conversionPages = getAllPairs().map((pair) => ({
-    url: `${baseUrl}/${pair.categoryId}/${pair.id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.9,
-  }));
+  for (const pair of getAllPairs()) {
+    entries.push(...sitemapEntry(`/${pair.categoryId}/${pair.id}`, 0.9, "monthly"));
+  }
 
-  return [...staticPages, ...scenePages, ...categoryPages, ...conversionPages];
+  return entries;
 }

@@ -34,7 +34,13 @@ yarn-error.log*
 .env*
 
 # vercel
+# vercel
 .vercel
+
+# lighthouse reports
+*lighthouse*.json
+lh*.json
+proxy.ts
 
 # typescript
 *.tsbuildinfo

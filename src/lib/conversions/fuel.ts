@@ -6,7 +6,7 @@ export const fuelCategory: ConversionCategory = {
   description:
     "Convert between MPG (US), MPG (UK) and L/100km. Note: MPG is a reciprocal unit — higher is better.",
   icon: "fuel",
-  sceneId: "automotive",
+  sceneIds: ["automotive"],
   pairs: [
     {
       id: "mpg-us-to-lper100km",

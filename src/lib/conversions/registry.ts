@@ -8,6 +8,13 @@ import { pressureCategory } from "./pressure";
 import { fuelCategory } from "./fuel";
 import { powerCategory } from "./power";
 import { torqueCategory } from "./torque";
+import { dataCategory } from "./data";
+import { timeCategory } from "./time";
+import { frequencyCategory } from "./frequency";
+import { angleCategory } from "./angle";
+import { energyCategory } from "./energy";
+import { forceCategory } from "./force";
+import { densityCategory } from "./density";
 import type { ConversionCategory, ConversionPair } from "./types";
 
 export const conversionRegistry: ConversionCategory[] = [
@@ -21,6 +28,13 @@ export const conversionRegistry: ConversionCategory[] = [
   fuelCategory,
   powerCategory,
   torqueCategory,
+  dataCategory,
+  timeCategory,
+  frequencyCategory,
+  angleCategory,
+  energyCategory,
+  forceCategory,
+  densityCategory,
 ];
 
 export function getAllPairs(): (ConversionPair & { categoryId: string })[] {

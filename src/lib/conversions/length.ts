@@ -6,7 +6,7 @@ export const lengthCategory: ConversionCategory = {
   description:
     "Convert between inches, feet, yards, miles and millimeters, centimeters, meters, kilometers.",
   icon: "ruler",
-  sceneId: "diy",
+  sceneIds: ["diy", "office"],
   pairs: [
     {
       id: "inches-to-cm",

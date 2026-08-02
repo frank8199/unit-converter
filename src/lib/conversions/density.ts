@@ -1,0 +1,66 @@
+import type { ConversionCategory } from "./types";
+
+export const densityCategory: ConversionCategory = {
+  id: "density",
+  name: "Density",
+  description:
+    "Convert between kg/m³, g/cm³, lb/ft³, and lb/in³. Used in physics, engineering, and material science.",
+  icon: "scale",
+  sceneIds: ["diy", "automotive"],
+  pairs: [
+    {
+      id: "kgm3-to-gcm3",
+      from: { symbol: "kg/m³", name: "Kilograms per Cubic Meter", system: "metric" },
+      to: { symbol: "g/cm³", name: "Grams per Cubic Centimeter", system: "metric" },
+      formula: "1 kg/m³ = 0.001 g/cm³",
+      factor: 0.001,
+      type: "linear",
+      quickPresets: [1, 100, 500, 1000, 5000, 10000],
+    },
+    {
+      id: "gcm3-to-kgm3",
+      from: { symbol: "g/cm³", name: "Grams per Cubic Centimeter", system: "metric" },
+      to: { symbol: "kg/m³", name: "Kilograms per Cubic Meter", system: "metric" },
+      formula: "1 g/cm³ = 1000 kg/m³",
+      factor: 1000,
+      type: "linear",
+      quickPresets: [1, 2, 5, 7.85, 11.34, 19.3],
+    },
+    {
+      id: "kgm3-to-lbft3",
+      from: { symbol: "kg/m³", name: "Kilograms per Cubic Meter", system: "metric" },
+      to: { symbol: "lb/ft³", name: "Pounds per Cubic Foot", system: "imperial" },
+      formula: "1 kg/m³ = 0.062428 lb/ft³",
+      factor: 0.062427961,
+      type: "linear",
+      quickPresets: [1, 100, 500, 1000, 5000, 10000],
+    },
+    {
+      id: "lbft3-to-kgm3",
+      from: { symbol: "lb/ft³", name: "Pounds per Cubic Foot", system: "imperial" },
+      to: { symbol: "kg/m³", name: "Kilograms per Cubic Meter", system: "metric" },
+      formula: "1 lb/ft³ = 16.0185 kg/m³",
+      factor: 16.0184634,
+      type: "linear",
+      quickPresets: [1, 10, 50, 62.4, 100, 150],
+    },
+    {
+      id: "gcm3-to-lbin3",
+      from: { symbol: "g/cm³", name: "Grams per Cubic Centimeter", system: "metric" },
+      to: { symbol: "lb/in³", name: "Pounds per Cubic Inch", system: "imperial" },
+      formula: "1 g/cm³ = 0.0361273 lb/in³",
+      factor: 0.036127292,
+      type: "linear",
+      quickPresets: [1, 2.7, 7.85, 8.96, 11.34, 19.3],
+    },
+    {
+      id: "lbin3-to-gcm3",
+      from: { symbol: "lb/in³", name: "Pounds per Cubic Inch", system: "imperial" },
+      to: { symbol: "g/cm³", name: "Grams per Cubic Centimeter", system: "metric" },
+      formula: "1 lb/in³ = 27.6799 g/cm³",
+      factor: 1 / 0.036127292,
+      type: "linear",
+      quickPresets: [0.1, 0.3, 0.5, 0.7, 1],
+    },
+  ],
+};

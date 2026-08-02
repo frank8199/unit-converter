@@ -25,7 +25,7 @@ export interface ConversionCategory {
   name: string;
   description: string;
   icon: string;
-  sceneId: string;
+  sceneIds: string[];
   pairs: ConversionPair[];
 }
 

@@ -1,0 +1,66 @@
+import type { ConversionCategory } from "./types";
+
+export const angleCategory: ConversionCategory = {
+  id: "angle",
+  name: "Angle",
+  description:
+    "Convert between degrees, radians, and gradians. Used in geometry, trigonometry, engineering, and navigation.",
+  icon: "compass",
+  sceneIds: ["diy", "office"],
+  pairs: [
+    {
+      id: "degrees-to-radians",
+      from: { symbol: "°", name: "Degrees", system: "imperial" },
+      to: { symbol: "rad", name: "Radians", system: "metric" },
+      formula: "1° = π/180 rad ≈ 0.0174533 rad",
+      factor: Math.PI / 180,
+      type: "linear",
+      quickPresets: [1, 30, 45, 60, 90, 180, 270, 360],
+    },
+    {
+      id: "radians-to-degrees",
+      from: { symbol: "rad", name: "Radians", system: "metric" },
+      to: { symbol: "°", name: "Degrees", system: "imperial" },
+      formula: "1 rad = 180/π ≈ 57.29578°",
+      factor: 180 / Math.PI,
+      type: "linear",
+      quickPresets: [1, Math.PI / 4, Math.PI / 2, Math.PI, 2 * Math.PI],
+    },
+    {
+      id: "degrees-to-gradians",
+      from: { symbol: "°", name: "Degrees", system: "imperial" },
+      to: { symbol: "gon", name: "Gradians", system: "metric" },
+      formula: "1° = 1.11111 gon",
+      factor: 400 / 360,
+      type: "linear",
+      quickPresets: [1, 30, 45, 60, 90, 180, 360],
+    },
+    {
+      id: "gradians-to-degrees",
+      from: { symbol: "gon", name: "Gradians", system: "metric" },
+      to: { symbol: "°", name: "Degrees", system: "imperial" },
+      formula: "1 gon = 0.9°",
+      factor: 360 / 400,
+      type: "linear",
+      quickPresets: [1, 100, 200, 300, 400],
+    },
+    {
+      id: "radians-to-gradians",
+      from: { symbol: "rad", name: "Radians", system: "metric" },
+      to: { symbol: "gon", name: "Gradians", system: "metric" },
+      formula: "1 rad = 63.662 gon",
+      factor: 400 / (2 * Math.PI),
+      type: "linear",
+      quickPresets: [1, Math.PI / 2, Math.PI, 2 * Math.PI],
+    },
+    {
+      id: "gradians-to-radians",
+      from: { symbol: "gon", name: "Gradians", system: "metric" },
+      to: { symbol: "rad", name: "Radians", system: "metric" },
+      formula: "1 gon = 0.015708 rad",
+      factor: (2 * Math.PI) / 400,
+      type: "linear",
+      quickPresets: [1, 100, 200, 300, 400],
+    },
+  ],
+};

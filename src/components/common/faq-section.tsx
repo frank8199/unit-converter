@@ -1,6 +1,7 @@
 import { doConvert, doReverse } from "@/lib/conversions/types";
 import { formatNumber } from "@/lib/utils";
 import type { ConversionPair } from "@/lib/conversions/types";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 import {
   Accordion,
   AccordionItem,
@@ -10,39 +11,63 @@ import {
 
 interface FaqSectionProps {
   pair: ConversionPair;
+  dict: Dictionary;
 }
 
-export default function FaqSection({ pair }: FaqSectionProps) {
+export default function FaqSection({ pair, dict }: FaqSectionProps) {
+  const fromLower = pair.from.name.toLowerCase();
+  const toLower = pair.to.name.toLowerCase();
+  const systemLabel =
+    pair.from.system === "imperial"
+      ? dict.converter.imperialSystemLong
+      : dict.converter.metricSystemLong;
+
   const faqs = [
     {
-      q: `How do I convert ${pair.from.name.toLowerCase()} to ${pair.to.name.toLowerCase()}?`,
-      a: `${pair.formula}. Multiply the ${pair.from.name.toLowerCase()} value by the conversion factor to get the equivalent in ${pair.to.name.toLowerCase()}.`,
+      q: dict.faq.q1.replace("{fromLower}", fromLower).replace("{toLower}", toLower),
+      a: dict.faq.a1
+        .replace("{formula}", pair.formula)
+        .replace("{fromLower}", fromLower)
+        .replace("{toLower}", toLower),
     },
     {
-      q: `How many ${pair.to.name.toLowerCase()} are in 1 ${pair.from.name.toLowerCase()}?`,
-      a: `1 ${pair.from.name.toLowerCase()} = ${formatNumber(doConvert(1, pair), 6)} ${pair.to.name.toLowerCase()} (${pair.to.symbol}).`,
+      q: dict.faq.q2.replace("{toLower}", toLower).replace("{fromLower}", fromLower),
+      a: dict.faq.a2
+        .replace("{fromLower}", fromLower)
+        .replace("{converted}", formatNumber(doConvert(1, pair), 6))
+        .replace("{toLower}", toLower)
+        .replace("{toSymbol}", pair.to.symbol),
     },
     {
-      q: `How many ${pair.from.name.toLowerCase()} are in 1 ${pair.to.name.toLowerCase()}?`,
-      a: `1 ${pair.to.name.toLowerCase()} = ${formatNumber(doReverse(1, pair), 6)} ${pair.from.name.toLowerCase()} (${pair.from.symbol}).`,
+      q: dict.faq.q3.replace("{fromLower}", fromLower).replace("{toLower}", toLower),
+      a: dict.faq.a3
+        .replace("{toLower}", toLower)
+        .replace("{converted}", formatNumber(doReverse(1, pair), 6))
+        .replace("{fromLower}", fromLower)
+        .replace("{fromSymbol}", pair.from.symbol),
     },
     {
-      q: `Is ${pair.from.name.toLowerCase()} an imperial or metric unit?`,
-      a: `${pair.from.name} (${pair.from.symbol}) is an ${pair.from.system} unit${
-        pair.from.system === "imperial"
-          ? ", commonly used in the United States and United Kingdom"
-          : ""
-      }.`,
+      q: dict.faq.q4.replace("{fromLower}", fromLower),
+      a: dict.faq.a4
+        .replace("{from}", pair.from.name)
+        .replace("{fromSymbol}", pair.from.symbol)
+        .replace("{system}", pair.from.system)
+        .replace(
+          "{extra}",
+          pair.from.system === "imperial"
+            ? ", commonly used in the United States and United Kingdom"
+            : ""
+        ),
     },
     {
-      q: `What is the symbol for ${pair.to.name.toLowerCase()}?`,
-      a: `The symbol for ${pair.to.name.toLowerCase()} is "${pair.to.symbol}".`,
+      q: dict.faq.q5.replace("{toLower}", toLower),
+      a: dict.faq.a5.replace("{toLower}", toLower).replace("{toSymbol}", pair.to.symbol),
     },
   ];
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-4">Frequently Asked Questions</h2>
+      <h2 className="text-lg font-semibold mb-4">{dict.faq.title}</h2>
       <Accordion>
         {faqs.map((faq, i) => (
           <AccordionItem key={i} value={`faq-${i}`}>

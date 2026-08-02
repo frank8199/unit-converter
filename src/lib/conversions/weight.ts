@@ -6,7 +6,7 @@ export const weightCategory: ConversionCategory = {
   description:
     "Convert between ounces, pounds, stone and grams, kilograms.",
   icon: "weight",
-  sceneId: "fitness",
+  sceneIds: ["fitness"],
   pairs: [
     {
       id: "ounces-to-grams",

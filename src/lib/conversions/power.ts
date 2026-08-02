@@ -6,7 +6,7 @@ export const powerCategory: ConversionCategory = {
   description:
     "Convert between horsepower and kilowatts. Common for engines and motors.",
   icon: "zap",
-  sceneId: "automotive",
+  sceneIds: ["automotive"],
   pairs: [
     {
       id: "hp-to-kw",

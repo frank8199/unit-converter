@@ -6,7 +6,7 @@ export const pressureCategory: ConversionCategory = {
   description:
     "Convert between PSI, bar, kPa, and MPa. Common for tire pressure and engineering.",
   icon: "gauge-circle",
-  sceneId: "automotive",
+  sceneIds: ["automotive"],
   pairs: [
     {
       id: "psi-to-bar",

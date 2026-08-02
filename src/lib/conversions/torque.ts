@@ -6,7 +6,7 @@ export const torqueCategory: ConversionCategory = {
   description:
     "Convert between pound-feet and Newton-meters. Common for automotive torque specs.",
   icon: "rotate-cw",
-  sceneId: "automotive",
+  sceneIds: ["automotive"],
   pairs: [
     {
       id: "lb-ft-to-nm",
