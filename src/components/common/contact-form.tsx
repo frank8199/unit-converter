@@ -20,7 +20,7 @@ export default function ContactForm({ dict }: ContactFormProps) {
     e.preventDefault();
     const subject = encodeURIComponent(`ConvertLive Contact: ${name}`);
     const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-    window.open(`mailto:hello@convertlive.com?subject=${subject}&body=${body}`, "_blank");
+    window.open(`mailto:hello@convertlive.org?subject=${subject}&body=${body}`, "_blank");
     setSent(true);
   };
 
@@ -29,7 +29,7 @@ export default function ContactForm({ dict }: ContactFormProps) {
       <div className="rounded-lg border bg-muted/50 p-6 text-center">
         <p className="font-medium text-foreground">{dict.contact.sentTitle}</p>
         <p className="text-sm text-muted-foreground mt-1">
-          {dict.contact.sentBody.replace("{email}", "hello@convertlive.com")}
+          {dict.contact.sentBody.replace("{email}", "hello@convertlive.org")}
         </p>
       </div>
     );

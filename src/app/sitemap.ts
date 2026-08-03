@@ -11,7 +11,7 @@ function sitemapEntry(
   changeFrequency: "weekly" | "monthly",
 ): MetadataRoute.Sitemap {
   return locales.map((lang) => ({
-    url: `https://convertlive.com/${lang}${path}`,
+    url: `https://convertlive.org/${lang}${path}`,
     lastModified: new Date(),
     changeFrequency,
     priority,

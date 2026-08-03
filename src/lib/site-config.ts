@@ -56,7 +56,7 @@ export const siteConfig = {
   tagline: "Imperial ↔ Metric, Instantly",
   description:
     "Free, fast unit converter for everyday use. Convert inches to cm, pounds to kg, Fahrenheit to Celsius, cups to ml, and more.",
-  url: "https://convertlive.com",
+  url: "https://convertlive.org",
   ogImage: "/og-image.png",
 };
 
