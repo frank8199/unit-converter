@@ -12,6 +12,7 @@ import ServiceWorker from "@/components/layout/service-worker";
 import { jsonLdOrganization, jsonLdWebSite } from "@/lib/structured-data";
 import { siteConfig, ADSENSE_CONFIG, GA_MEASUREMENT_ID } from "@/lib/site-config";
 import { locales, getDictionary, type Locale } from "./dictionaries";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -101,6 +102,7 @@ export default async function RootLayout({
         <Toaster position="bottom-center" richColors />
         <ScrollToTop />
         <ServiceWorker />
+        <SpeedInsights />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
