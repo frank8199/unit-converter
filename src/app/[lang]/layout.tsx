@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/next";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -101,6 +102,7 @@ export default async function RootLayout({
         <Toaster position="bottom-center" richColors />
         <ScrollToTop />
         <ServiceWorker />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
