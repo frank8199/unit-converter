@@ -86,7 +86,16 @@ export default async function FavoritesPage({
       <h1 className="text-3xl font-bold tracking-tight">{dict.favoritesPage.heading}</h1>
       <p className="text-muted-foreground">{dict.favoritesPage.description}</p>
 
-      <FavoritesList lang={lang as Locale} dict={dict} />
+      <FavoritesList
+        lang={lang as Locale}
+        labels={{
+          unfavoritedToast: dict.common.unfavoritedToast,
+          removeFavorite: dict.common.removeFavorite,
+          backToHome: dict.common.backToHome,
+          emptyHeading: dict.favoritesPage.emptyHeading,
+          emptyDescription: dict.favoritesPage.emptyDescription,
+        }}
+      />
     </div>
   );
 }

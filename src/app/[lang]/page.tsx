@@ -139,7 +139,7 @@ export default async function Home({
         </p>
       </section>
 
-      <FavoriteConversions lang={lang as Locale} dict={dict} />
+      <FavoriteConversions lang={lang as Locale} title={dict.common.favorites} />
 
       <section className="mb-12 sm:mb-16">
         <h2 className="text-xl font-semibold mb-6">{dict.homePage.chooseScene}</h2>

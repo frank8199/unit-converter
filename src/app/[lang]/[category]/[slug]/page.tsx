@@ -173,7 +173,12 @@ export default async function ConversionPage({
           </h1>
           <FavoriteToggle
             entry={{ slug, catId: category, fromLabel: fromName, toLabel: toName, fromSymbol: pair.from.symbol, toSymbol: pair.to.symbol }}
-            dict={dict}
+            labels={{
+              favoritedToast: dict.common.favoritedToast,
+              unfavoritedToast: dict.common.unfavoritedToast,
+              favorite: dict.common.favorite,
+              unfavorite: dict.common.unfavorite,
+            }}
           />
         </div>
         <p className="mt-2 text-muted-foreground">
@@ -191,7 +196,7 @@ export default async function ConversionPage({
           }}
           categoryId={category}
           initialValue={exampleValue}
-          dict={dict}
+          labels={dict.common}
           lang={lang as Locale}
         />
       </Suspense>
@@ -200,7 +205,12 @@ export default async function ConversionPage({
         pair={pair}
         categoryId={category}
         decimal={4}
-        dict={dict}
+        labels={{
+          multi: dict.multi,
+          batch: dict.batch,
+          converter: dict.converter,
+          common: dict.common,
+        }}
         lang={lang as Locale}
       />
 
@@ -236,7 +246,7 @@ export default async function ConversionPage({
 
       <RelatedTools pairs={related} dict={dict} lang={lang as Locale} />
 
-      <RecentConversions lang={lang as Locale} dict={dict} />
+      <RecentConversions lang={lang as Locale} title={dict.common.recentTitle} />
 
       <div className="prose prose-sm max-w-none text-muted-foreground">
         <h2 className="text-lg font-semibold text-foreground">{aboutTitle}</h2>

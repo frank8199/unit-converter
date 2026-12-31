@@ -7,16 +7,23 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import { siteConfig } from "@/lib/site-config";
 import { getLocalizedSceneCategories } from "@/lib/translations";
-import type { Locale, Dictionary } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/app/[lang]/dictionaries";
 import LangSwitcher from "./lang-switcher";
 import ThemeToggle from "./theme-toggle";
 
-interface HeaderProps {
-  lang: Locale;
-  dict: Dictionary;
+interface HeaderLabels {
+  articlesTitle: string;
+  favoritesLink: string;
+  search: string;
+  home: string;
 }
 
-export default function Header({ lang, dict }: HeaderProps) {
+interface HeaderProps {
+  lang: Locale;
+  labels: HeaderLabels;
+}
+
+export default function Header({ lang, labels }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const scenes = getLocalizedSceneCategories(lang);
 
@@ -53,7 +60,7 @@ export default function Header({ lang, dict }: HeaderProps) {
             ))}
             <Link href={`/${lang}/articles`}>
               <Button variant="ghost" size="sm" className="text-sm whitespace-nowrap">
-                {(dict.articles as Record<string, string>).articlesTitle ?? "Guides"}
+                {labels.articlesTitle}
               </Button>
             </Link>
             <Link href={`/${lang}/favorites`}>
@@ -61,8 +68,8 @@ export default function Header({ lang, dict }: HeaderProps) {
                 variant="ghost"
                 size="sm"
                 className="text-sm"
-                aria-label={dict.common.favoritesLink}
-                title={dict.common.favoritesLink}
+                aria-label={labels.favoritesLink}
+                title={labels.favoritesLink}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -83,8 +90,8 @@ export default function Header({ lang, dict }: HeaderProps) {
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
             className="flex items-center justify-center w-8 h-8 rounded-md border bg-background hover:bg-muted transition-colors shrink-0"
-            aria-label={dict.common.search || "Search"}
-            title={`${dict.common.search || "Search"} (Ctrl+K)`}
+            aria-label={labels.search}
+            title={`${labels.search} (Ctrl+K)`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -110,7 +117,7 @@ export default function Header({ lang, dict }: HeaderProps) {
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
             className="flex items-center justify-center w-8 h-8 rounded-md border bg-background hover:bg-muted transition-colors shrink-0"
-            aria-label={dict.common.search || "Search"}
+            aria-label={labels.search}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -160,7 +167,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                   onClick={() => setOpen(false)}
                   className="py-2 text-sm font-medium hover:text-primary"
                 >
-                  {dict.common.home}
+                  {labels.home}
                 </Link>
                 {scenes.map((scene) => (
                   <Link
@@ -178,7 +185,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                   onClick={() => setOpen(false)}
                   className="py-2 text-sm font-medium hover:text-primary"
                 >
-                  {(dict.articles as Record<string, string>).articlesTitle ?? "Guides"}
+                  {labels.articlesTitle}
                 </Link>
                 <Link
                   href={`/${lang}/favorites`}
@@ -197,7 +204,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                   >
                     <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
                   </svg>
-                  {dict.common.favoritesLink}
+                  {labels.favoritesLink}
                 </Link>
               </nav>
             </SheetContent>

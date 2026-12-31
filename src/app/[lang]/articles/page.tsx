@@ -40,5 +40,14 @@ export default async function ArticlesPage({ params }: Props) {
     description: a.metaDescription,
   }));
 
-  return <ArticleListClient dict={dict} lang={lang} articles={articles} />;
+  return (
+    <ArticleListClient
+      labels={{
+        title: dict.articles.articlesTitle,
+        description: dict.articles.articlesDescription,
+      }}
+      lang={lang}
+      articles={articles}
+    />
+  );
 }

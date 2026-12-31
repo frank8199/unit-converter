@@ -14,7 +14,6 @@ import {
 import { formatNumber, copyToClipboard } from "@/lib/utils";
 import { doConvert, doReverse } from "@/lib/conversions/types";
 import type { ConversionPair } from "@/lib/conversions/types";
-import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { addRecent } from "./recent-conversions";
 import ComparisonGauge from "./comparison-gauge";
 
@@ -63,12 +62,24 @@ function replaceCalculatorUrl(value: string, decimal: number, initialDecimal: nu
   window.history.replaceState(null, "", nextUrl);
 }
 
+interface DualInputLabels {
+  copiedToast: string;
+  shareTitle: string;
+  linkCopied: string;
+  enterValue: string;
+  swapDirection: string;
+  decimals: string;
+  copy: string;
+  share: string;
+  quick: string;
+}
+
 interface DualInputProps {
   pair: ConversionPair;
   categoryId: string;
   initialValue?: number;
   initialDecimal?: number;
-  dict: Dictionary;
+  labels: DualInputLabels;
   lang: string;
 }
 
@@ -77,7 +88,7 @@ export default function DualInput({
   categoryId,
   initialValue,
   initialDecimal = 4,
-  dict,
+  labels,
 }: DualInputProps) {
   const [leftValue, setLeftValue] = useState<string>(() =>
     initialValue !== undefined ? String(initialValue) : ""
@@ -184,7 +195,7 @@ export default function DualInput({
     }${rightValue} ${pair.to.symbol}`;
     const ok = await copyToClipboard(text);
     if (ok) {
-      toast(dict.common.copiedToast, {
+      toast(labels.copiedToast, {
         duration: 2000,
       });
     }
@@ -206,13 +217,13 @@ export default function DualInput({
     const text = `${pair.from.name} → ${pair.to.name}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: dict.common.shareTitle, text, url });
+        await navigator.share({ title: labels.shareTitle, text, url });
       } catch {
         // user cancelled
       }
     } else {
       const ok = await copyToClipboard(url);
-      if (ok) toast(dict.common.linkCopied, { duration: 2000 });
+      if (ok) toast(labels.linkCopied, { duration: 2000 });
     }
   };
 
@@ -245,7 +256,7 @@ export default function DualInput({
               type="text"
               inputMode="decimal"
               autoFocus
-              placeholder={dict.common.enterValue.replace("{unit}", pair.from.name.toLowerCase())}
+              placeholder={labels.enterValue.replace("{unit}", pair.from.name.toLowerCase())}
               value={leftValue}
               onChange={(e) => updateLeft(e.target.value)}
               onKeyDown={(e) => {
@@ -267,8 +278,8 @@ export default function DualInput({
           size="icon"
           onClick={handleSwap}
           className="self-end sm:self-end mt-0 rounded-full shrink-0"
-          aria-label={dict.common.swapDirection}
-          title={dict.common.swapDirection}
+          aria-label={labels.swapDirection}
+          title={labels.swapDirection}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -295,7 +306,7 @@ export default function DualInput({
               id={rightId}
               type="text"
               inputMode="decimal"
-              placeholder={dict.common.enterValue.replace("{unit}", pair.to.name.toLowerCase())}
+              placeholder={labels.enterValue.replace("{unit}", pair.to.name.toLowerCase())}
               value={rightValue}
               onChange={(e) => updateRight(e.target.value)}
               className="text-lg h-12"
@@ -320,7 +331,7 @@ export default function DualInput({
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">{dict.common.decimals}</span>
+          <span className="text-xs text-muted-foreground">{labels.decimals}</span>
           <Select value={String(decimal)} onValueChange={handleDecimalChange}>
             <SelectTrigger className="w-[80px] h-8 text-sm" aria-label="Decimal places">
               <SelectValue />
@@ -341,7 +352,7 @@ export default function DualInput({
           onClick={handleCopy}
           className="h-8"
         >
-          {dict.common.copy}
+          {labels.copy}
         </Button>
 
         <Button
@@ -350,7 +361,7 @@ export default function DualInput({
           onClick={handleShare}
           className="h-8"
         >
-          {dict.common.share}
+          {labels.share}
         </Button>
 
         <span className="text-xs text-muted-foreground">
@@ -360,7 +371,7 @@ export default function DualInput({
 
       <div className="flex flex-wrap gap-1.5">
         <span className="text-xs text-muted-foreground self-center me-1">
-          {dict.common.quick}
+          {labels.quick}
         </span>
         {pair.quickPresets.map((val) => (
           <Button

@@ -88,11 +88,34 @@ export default async function RootLayout({
           {dict.common.skipToContent}
         </a>
         <TooltipProvider>
-          <Header lang={lang as Locale} dict={dict} />
+          <Header
+            lang={lang as Locale}
+            labels={{
+              articlesTitle: dict.articles.articlesTitle,
+              favoritesLink: dict.common.favoritesLink,
+              search: dict.common.search,
+              home: dict.common.home,
+            }}
+          />
           <main id="main-content" className="flex-1">{children}</main>
           <Footer lang={lang as Locale} dict={dict} />
-          <CookieConsent lang={lang as Locale} dict={dict} />
-          <CommandPalette lang={lang as Locale} dict={dict} />
+          <CookieConsent
+            lang={lang as Locale}
+            labels={{
+              text: dict.cookie.text,
+              learnMore: dict.cookie.learnMore,
+              decline: dict.common.decline,
+              accept: dict.common.accept,
+            }}
+          />
+          <CommandPalette
+            lang={lang as Locale}
+            labels={{
+              search: dict.common.search,
+              searchPlaceholder: dict.common.searchPlaceholder,
+              noResults: dict.common.noResults,
+            }}
+          />
         </TooltipProvider>
         <Toaster position="bottom-center" richColors />
         <ScrollToTop />

@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getAll, type FavoriteEntry } from "@/lib/favorites";
-import type { Dictionary } from "@/app/[lang]/dictionaries";
-
-export default function FavoriteConversions({ lang, dict }: { lang: string; dict: Dictionary }) {
+export default function FavoriteConversions({ lang, title }: { lang: string; title: string }) {
   const [items, setItems] = useState<FavoriteEntry[]>([]);
   const [mounted, setMounted] = useState(false);
 
@@ -23,7 +21,7 @@ export default function FavoriteConversions({ lang, dict }: { lang: string; dict
 
   return (
     <section className="mb-12 sm:mb-16">
-      <h2 className="text-xl font-semibold mb-6">{dict.common.favorites}</h2>
+      <h2 className="text-xl font-semibold mb-6">{title}</h2>
       <div className="flex flex-wrap gap-2">
         {items.map((f) => (
           <Link key={f.slug} href={`/${lang}/${f.catId}/${f.slug}`}>

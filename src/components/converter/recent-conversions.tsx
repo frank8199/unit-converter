@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Dictionary } from "@/app/[lang]/dictionaries";
 
 export interface RecentEntry {
   slug: string;
@@ -35,7 +34,7 @@ export function addRecent(entry: RecentEntry) {
   }
 }
 
-export default function RecentConversions({ lang, dict }: { lang: string; dict: Dictionary }) {
+export default function RecentConversions({ lang, title }: { lang: string; title: string }) {
   const [items, setItems] = useState<RecentEntry[]>([]);
   const [mounted, setMounted] = useState(false);
 
@@ -54,7 +53,7 @@ export default function RecentConversions({ lang, dict }: { lang: string; dict: 
   return (
     <div className="mt-6 pt-6 border-t">
       <h3 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">
-        {dict.common.recentTitle}
+        {title}
       </h3>
       <div className="flex flex-wrap gap-2">
         {items.map((e) => (

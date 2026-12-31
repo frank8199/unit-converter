@@ -4,13 +4,22 @@ import { useState } from "react";
 import BatchConversion from "./batch-conversion";
 import MultiUnitDisplay from "./multi-unit-display";
 import type { ConversionPair } from "@/lib/conversions/types";
-import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/app/[lang]/dictionaries";
+
+type DictionarySlice = Record<string, string>;
+
+export interface ConverterTabsLabels {
+  multi: DictionarySlice;
+  batch: DictionarySlice;
+  converter: DictionarySlice;
+  common: DictionarySlice;
+}
 
 interface ConverterTabsProps {
   pair: ConversionPair;
   categoryId: string;
   decimal: number;
-  dict: Dictionary;
+  labels: ConverterTabsLabels;
   lang: Locale;
 }
 
@@ -20,7 +29,7 @@ export default function ConverterTabs({
   pair,
   categoryId,
   decimal,
-  dict,
+  labels,
   lang,
 }: ConverterTabsProps) {
   const [tab, setTab] = useState<Tab>("multi");
@@ -37,7 +46,7 @@ export default function ConverterTabs({
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          {dict.multi?.tabLabel || "Multi"}
+          {labels.multi.tabLabel || "Multi"}
         </button>
         <button
           type="button"
@@ -48,7 +57,7 @@ export default function ConverterTabs({
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          {dict.batch?.tabLabel || "Batch"}
+          {labels.batch.tabLabel || "Batch"}
         </button>
       </div>
 
@@ -58,7 +67,7 @@ export default function ConverterTabs({
           categoryId={categoryId}
           initialValue={pair.quickPresets[0] || 1}
           decimal={decimal}
-          dict={dict}
+          dict={labels}
           lang={lang}
         />
       )}
@@ -67,7 +76,7 @@ export default function ConverterTabs({
         <BatchConversion
           pair={pair}
           decimal={decimal}
-          dict={dict}
+          dict={labels}
           lang={lang}
         />
       )}

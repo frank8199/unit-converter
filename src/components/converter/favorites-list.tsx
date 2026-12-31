@@ -5,14 +5,22 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { getAll, toggle, type FavoriteEntry } from "@/lib/favorites";
 import { Button } from "@/components/ui/button";
-import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/app/[lang]/dictionaries";
+
+interface FavoritesListLabels {
+  unfavoritedToast: string;
+  removeFavorite: string;
+  backToHome: string;
+  emptyHeading: string;
+  emptyDescription: string;
+}
 
 export default function FavoritesList({
   lang,
-  dict,
+  labels,
 }: {
   lang: Locale;
-  dict: Dictionary;
+  labels: FavoritesListLabels;
 }) {
   const [items, setItems] = useState<FavoriteEntry[]>([]);
   const [mounted, setMounted] = useState(false);
@@ -31,11 +39,11 @@ export default function FavoritesList({
     (entry: FavoriteEntry) => {
       toggle(entry);
       setItems(getAll());
-      toast(dict.common.unfavoritedToast, {
+      toast(labels.unfavoritedToast, {
         duration: 2000,
       });
     },
-    [dict]
+    [labels]
   );
 
   if (!mounted) {
@@ -65,11 +73,11 @@ export default function FavoritesList({
         >
           <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
         </svg>
-        <h2 className="text-xl font-semibold">{dict.favoritesPage.emptyHeading}</h2>
-        <p className="text-muted-foreground">{dict.favoritesPage.emptyDescription}</p>
+        <h2 className="text-xl font-semibold">{labels.emptyHeading}</h2>
+        <p className="text-muted-foreground">{labels.emptyDescription}</p>
         <Link href={`/${lang}`}>
           <Button variant="outline" size="sm">
-            {dict.common.backToHome}
+            {labels.backToHome}
           </Button>
         </Link>
       </div>
@@ -113,8 +121,8 @@ export default function FavoritesList({
             variant="ghost"
             size="icon"
             onClick={() => handleRemove(f)}
-            aria-label={dict.common.removeFavorite}
-            title={dict.common.removeFavorite}
+            aria-label={labels.removeFavorite}
+            title={labels.removeFavorite}
             className="shrink-0 text-muted-foreground hover:text-destructive"
           >
             <svg

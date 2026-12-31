@@ -77,7 +77,19 @@ export default async function ContactPage({
       <div className="space-y-4 text-muted-foreground">
         <p>{dict.contact.intro}</p>
 
-        <ContactForm dict={dict} />
+        <ContactForm
+          labels={{
+            sentTitle: dict.contact.sentTitle,
+            sentBody: dict.contact.sentBody,
+            nameLabel: dict.contact.nameLabel,
+            namePlaceholder: dict.contact.namePlaceholder,
+            emailLabel: dict.contact.emailLabel,
+            emailPlaceholder: dict.contact.emailPlaceholder,
+            messageLabel: dict.contact.messageLabel,
+            messagePlaceholder: dict.contact.messagePlaceholder,
+            send: dict.contact.send,
+          }}
+        />
 
         <p className="text-sm">{dict.contact.responseTime}</p>
       </div>

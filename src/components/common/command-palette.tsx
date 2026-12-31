@@ -17,14 +17,18 @@ import {
   CommandEmpty,
   CommandItem,
 } from "@/components/ui/command";
-import type { Dictionary } from "@/app/[lang]/dictionaries";
+interface CommandPaletteLabels {
+  search: string;
+  searchPlaceholder: string;
+  noResults: string;
+}
 
 interface CommandPaletteProps {
   lang: Locale;
-  dict: Dictionary;
+  labels: CommandPaletteLabels;
 }
 
-export default function CommandPalette({ lang, dict }: CommandPaletteProps) {
+export default function CommandPalette({ lang, labels }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -44,8 +48,6 @@ export default function CommandPalette({ lang, dict }: CommandPaletteProps) {
       };
     });
   }, [lang]);
-
-  const total = items.length;
 
   useEffect(() => {
     function down(e: KeyboardEvent) {
@@ -77,13 +79,13 @@ export default function CommandPalette({ lang, dict }: CommandPaletteProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-lg p-0 gap-0">
-        <DialogTitle className="sr-only">{dict.common.search || "Search"}</DialogTitle>
+        <DialogTitle className="sr-only">{labels.search}</DialogTitle>
         <Command>
           <CommandInput
-            placeholder={dict.common.searchPlaceholder || `Search ${total} conversions...`}
+            placeholder={labels.searchPlaceholder}
           />
           <CommandList>
-            <CommandEmpty>{dict.common.noResults || "No results found."}</CommandEmpty>
+            <CommandEmpty>{labels.noResults}</CommandEmpty>
             {items.map((p) => (
               <CommandItem
                 key={`${p.catId}/${p.id}`}

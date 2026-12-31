@@ -3,14 +3,19 @@
 import { useState, useEffect } from "react";
 import { getAll, isFavorited, toggle, type FavoriteEntry } from "@/lib/favorites";
 import { toast } from "sonner";
-import type { Dictionary } from "@/app/[lang]/dictionaries";
+interface FavoriteToggleLabels {
+  favoritedToast: string;
+  unfavoritedToast: string;
+  favorite: string;
+  unfavorite: string;
+}
 
 interface FavoriteToggleProps {
   entry: FavoriteEntry;
-  dict: Dictionary;
+  labels: FavoriteToggleLabels;
 }
 
-export default function FavoriteToggle({ entry, dict }: FavoriteToggleProps) {
+export default function FavoriteToggle({ entry, labels }: FavoriteToggleProps) {
   const [faved, setFaved] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -23,9 +28,9 @@ export default function FavoriteToggle({ entry, dict }: FavoriteToggleProps) {
     const added = toggle(entry);
     setFaved(added);
     if (added) {
-      toast(dict.common.favoritedToast, { duration: 1500 });
+      toast(labels.favoritedToast, { duration: 1500 });
     } else {
-      toast(dict.common.unfavoritedToast, { duration: 1500 });
+      toast(labels.unfavoritedToast, { duration: 1500 });
     }
   }
 
@@ -40,8 +45,8 @@ export default function FavoriteToggle({ entry, dict }: FavoriteToggleProps) {
           ? "bg-yellow-100 border-yellow-400 text-yellow-600 dark:bg-yellow-900/30 dark:border-yellow-600 dark:text-yellow-400"
           : "bg-background hover:bg-muted"
       }`}
-      aria-label={faved ? dict.common.unfavorite : dict.common.favorite}
-      title={faved ? dict.common.unfavorite : dict.common.favorite}
+      aria-label={faved ? labels.unfavorite : labels.favorite}
+      title={faved ? labels.unfavorite : labels.favorite}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

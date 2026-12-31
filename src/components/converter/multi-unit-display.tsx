@@ -5,14 +5,20 @@ import { Input } from "@/components/ui/input";
 import { getMultiConversions } from "@/lib/multi-convert";
 import { getAllPairs } from "@/lib/conversions/registry";
 import { tUnitName } from "@/lib/translations";
-import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/app/[lang]/dictionaries";
+
+type DictionarySlice = Record<string, string>;
 
 interface MultiUnitDisplayProps {
   sourceUnit: { name: string; symbol: string; system: "imperial" | "metric" };
   categoryId: string;
   initialValue: number;
   decimal: number;
-  dict: Dictionary;
+  dict: {
+    multi?: DictionarySlice;
+    converter: DictionarySlice;
+    common: DictionarySlice;
+  };
   lang: Locale;
 }
 

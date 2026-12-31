@@ -5,12 +5,14 @@ import { doConvert } from "@/lib/conversions/types";
 import { formatNumber } from "@/lib/utils";
 import { tUnitName } from "@/lib/translations";
 import type { ConversionPair } from "@/lib/conversions/types";
-import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/app/[lang]/dictionaries";
 
 interface BatchConversionProps {
   pair: ConversionPair;
   decimal: number;
-  dict: Dictionary;
+  dict: {
+    batch?: Record<string, string>;
+  };
   lang: Locale;
 }
 

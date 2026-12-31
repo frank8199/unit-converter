@@ -3,14 +3,21 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { Locale, Dictionary } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/app/[lang]/dictionaries";
+
+interface CookieConsentLabels {
+  text: string;
+  learnMore: string;
+  decline: string;
+  accept: string;
+}
 
 interface CookieConsentProps {
   lang: Locale;
-  dict: Dictionary;
+  labels: CookieConsentLabels;
 }
 
-export default function CookieConsent({ lang, dict }: CookieConsentProps) {
+export default function CookieConsent({ lang, labels }: CookieConsentProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -35,20 +42,20 @@ export default function CookieConsent({ lang, dict }: CookieConsentProps) {
     <div className="fixed bottom-0 inset-x-0 z-50 bg-background border-t shadow-lg p-4 sm:p-5">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
         <p className="text-sm text-muted-foreground flex-1">
-          {dict.cookie.text}{" "}
+          {labels.text}{" "}
           <Link
             href={`/${lang}/privacy`}
             className="underline hover:text-foreground"
           >
-            {dict.cookie.learnMore}
+            {labels.learnMore}
           </Link>
         </p>
         <div className="flex items-center gap-2 shrink-0">
           <Button variant="outline" size="sm" onClick={decline}>
-            {dict.common.decline}
+            {labels.decline}
           </Button>
           <Button size="sm" onClick={accept}>
-            {dict.common.accept}
+            {labels.accept}
           </Button>
         </div>
       </div>
