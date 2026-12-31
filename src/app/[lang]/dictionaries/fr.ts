@@ -115,6 +115,8 @@ const dict = {
     title: "Référence rapide {from} en {to}",
     colFrom: "{from} ({fromSymbol})",
     colTo: "{to} ({toSymbol})",
+    showMore: "Afficher les 100 valeurs",
+    showLess: "Afficher moins",
   },
 
   printable: {
@@ -139,7 +141,7 @@ const dict = {
   },
 
   cookie: {
-    text: 'Nous utilisons des cookies pour diffuser des annonces via Google AdSense et analyser le trafic du site. En cliquant sur "Accepter", vous consentez à notre utilisation des cookies.',
+    text: 'Nous utilisons des cookies pour mémoriser vos préférences et analyser le trafic du site. En cliquant sur "Accepter", vous consentez à notre utilisation des cookies.',
     learnMore: "En savoir plus sur notre politique de cookies et de confidentialité",
   },
 
@@ -150,7 +152,7 @@ const dict = {
       "Découvrez ConvertLive — un outil de conversion d'unités rapide et gratuit.",
     heading: "À propos de ConvertLive",
     p1: "ConvertLive est un outil de conversion d'unités rapide et gratuit conçu pour un usage quotidien. Nous nous concentrons sur la conversion entre les unités impériales et métriques — les besoins de conversion les plus courants pour la cuisine, les voyages, les projets de bricolage, le suivi de la condition physique, et plus encore.",
-    p2: "Contrairement à d'autres sites de conversion, nous gardons les choses propres : pas de publicités intrusives, pas d'interfaces encombrées, juste des résultats instantanés. Entrez une valeur d'un côté ou de l'autre et voyez la conversion immédiatement.",
+    p2: "Contrairement à d'autres sites de conversion, nous gardons les choses propres : pas de popups intrusives, pas d'interfaces encombrées, juste des résultats instantanés. Entrez une valeur d'un côté ou de l'autre et voyez la conversion immédiatement.",
     p3: "Toutes nos formules de conversion sont basées sur des normes internationalement reconnues. Si vous remarquez un problème, veuillez nous contacter via notre {contactLink}.",
     contactLinkText: "page de contact",
   },
@@ -185,14 +187,13 @@ const dict = {
     lastUpdated: "Dernière mise à jour : {date}",
     s1Title: "1. Informations que nous collectons",
     s1Body:
-      "Nous ne collectons pas d'informations personnelles directement. Cependant, nos partenaires publicitaires (Google AdSense) et notre fournisseur d'analyse peuvent collecter des données via des cookies et des technologies similaires.",
+      "Nous ne collectons pas d'informations personnelles directement. Les valeurs que vous saisissez pour une conversion sont traitées dans votre navigateur et ne sont pas stockées sur nos serveurs.",
     s2Title: "2. Cookies",
     s2Body:
-      "Nous utilisons des cookies pour afficher des publicités via Google AdSense. Google utilise des cookies pour diffuser des annonces basées sur vos visites antérieures sur notre site et d'autres sites. Vous pouvez désactiver la publicité personnalisée en visitant {adsSettingsLink}.",
-    adsSettings: "Paramètres des annonces Google",
-    s3Title: "3. Google AdSense",
+      "Nous utilisons des cookies et le stockage du navigateur pour mémoriser vos préférences, telles que votre langue, votre thème et vos favoris. Nous pouvons utiliser un service d'analyse pour comprendre comment les visiteurs utilisent le site. Ces cookies ne contiennent pas d'informations personnelles.",
+    s3Title: "3. Analytique",
     s3Body:
-      "Google, en tant que fournisseur tiers, utilise des cookies pour diffuser des annonces sur ce site. L'utilisation du cookie DART par Google lui permet de diffuser des annonces basées sur votre visite de ce site et d'autres sites. Vous pouvez désactiver le cookie DART dans la politique de confidentialité du réseau de contenu et de publicité Google.",
+      "Nous pouvons utiliser un service d'analyse de site web pour compter les visites et comprendre quelles pages sont les plus utiles. Les données sont collectées de manière agrégée et n'identifient pas les visiteurs individuellement. Vous pouvez contrôler ou désactiver les cookies dans les paramètres de votre navigateur.",
     s4Title: "4. Données que nous ne collectons pas",
     s4Body:
       "Nous n'exigeons pas de comptes utilisateurs. Nous ne stockons pas les valeurs de conversion, les requêtes de recherche ou toute information personnellement identifiable sur nos serveurs.",
@@ -259,6 +260,13 @@ const dict = {
     popularPoundsToKg: "Livres en kg",
     popularFtoC: "°F en °C",
     popularCupsToMl: "Tasses en ml",
+  },
+  articles: {
+    articlesTitle: "Guides et articles de conversion",
+    articlesDescription:
+      "Des guides gratuits pour comprendre les conversions d'unités — système métrique contre impérial, mesures de cuisine, conversions de voyage et plus encore.",
+    relatedArticles: "Articles connexes",
+    relatedTools: "Convertisseurs connexes",
   },
 } as const;
 

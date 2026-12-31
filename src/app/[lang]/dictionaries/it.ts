@@ -115,6 +115,8 @@ const dict = {
     title: "Riferimento Rapido da {from} a {to}",
     colFrom: "{from} ({fromSymbol})",
     colTo: "{to} ({toSymbol})",
+    showMore: "Mostra tutti i 100 valori",
+    showLess: "Mostra meno",
   },
 
   printable: {
@@ -139,7 +141,7 @@ const dict = {
   },
 
   cookie: {
-    text: 'Utilizziamo i cookie per pubblicare annunci tramite Google AdSense e analizzare il traffico del sito. Cliccando su "Accetta", acconsenti all\'uso dei cookie.',
+    text: 'Utilizziamo i cookie per ricordare le tue preferenze e analizzare il traffico del sito. Cliccando su "Accetta", acconsenti all\'uso dei cookie.',
     learnMore: "Scopri di più sulla nostra politica sui cookie e sulla privacy",
   },
 
@@ -150,7 +152,7 @@ const dict = {
       "Scopri ConvertLive — uno strumento di conversione di unità veloce e gratuito.",
     heading: "Informazioni su ConvertLive",
     p1: "ConvertLive è uno strumento di conversione di unità veloce e gratuito, creato per l'uso quotidiano. Ci concentriamo sulla conversione tra unità imperiali e metriche — le esigenze di conversione più comuni per cucina, viaggi, progetti fai-da-te, monitoraggio del fitness e molto altro.",
-    p2: "A differenza di altri siti di conversione, manteniamo le cose pulite: nessuna pubblicità invasiva, nessuna interfaccia disordinata, solo risultati immediati. Inserisci un valore su entrambi i lati e vedi subito la conversione.",
+    p2: "A differenza di altri siti di conversione, manteniamo tutto pulito: niente popup intrusivi, niente interfacce disordinate, solo risultati immediati. Inserisci un valore su entrambi i lati e vedi subito la conversione.",
     p3: "Tutte le nostre formule di conversione si basano su standard riconosciuti a livello internazionale. Se noti problemi, contattaci tramite la nostra {contactLink}.",
     contactLinkText: "pagina dei contatti",
   },
@@ -185,14 +187,13 @@ const dict = {
     lastUpdated: "Ultimo aggiornamento: {date}",
     s1Title: "1. Informazioni che Raccogliamo",
     s1Body:
-      "Non raccogliamo direttamente informazioni personali. Tuttavia, i nostri partner pubblicitari (Google AdSense) e il fornitore di analisi possono raccogliere dati attraverso cookie e tecnologie simili.",
+      "Non raccogliamo direttamente informazioni personali. I valori che inserisci per una conversione vengono elaborati nel tuo browser e non vengono memorizzati sui nostri server.",
     s2Title: "2. Cookie",
     s2Body:
-      "Utilizziamo i cookie per visualizzare annunci tramite Google AdSense. Google utilizza i cookie per pubblicare annunci in base alle tue precedenti visite a questo sito e ad altri siti. Puoi disattivare la pubblicità personalizzata visitando {adsSettingsLink}.",
-    adsSettings: "Impostazioni Annunci Google",
-    s3Title: "3. Google AdSense",
+      "Utilizziamo cookie e archiviazione del browser per ricordare le tue preferenze, come lingua, tema e preferiti salvati. Possiamo utilizzare un servizio di analisi per capire come i visitatori usano il sito. Questi cookie non contengono informazioni personali.",
+    s3Title: "3. Analisi",
     s3Body:
-      "Google, in qualità di fornitore terzo, utilizza i cookie per pubblicare annunci su questo sito. L'uso del cookie DART da parte di Google consente di pubblicare annunci in base alla tua visita a questo sito e ad altri siti. Puoi disattivare il cookie DART nella politica sulla privacy della rete di contenuti e annunci di Google.",
+      "Possiamo utilizzare un servizio di analisi web per contare le visite e capire quali pagine sono più utili. I dati sono raccolti in forma aggregata e non identificano i singoli visitatori. Puoi controllare o disattivare i cookie nelle impostazioni del tuo browser.",
     s4Title: "4. Dati che Non Raccogliamo",
     s4Body:
       "Non richiediamo account utente. Non memorizziamo valori di conversione, query di ricerca o qualsiasi informazione personalmente identificabile sui nostri server.",
@@ -259,6 +260,13 @@ const dict = {
     popularPoundsToKg: "Libbre in kg",
     popularFtoC: "°F in °C",
     popularCupsToMl: "Tazze in ml",
+  },
+  articles: {
+    articlesTitle: "Guide e articoli sulla conversione",
+    articlesDescription:
+      "Guide gratuite per comprendere le conversioni di unità — sistema metrico e imperiale, misure di cucina, conversioni di viaggio e altro.",
+    relatedArticles: "Articoli correlati",
+    relatedTools: "Convertitori correlati",
   },
 } as const;
 

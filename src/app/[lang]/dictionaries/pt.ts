@@ -115,6 +115,8 @@ const dict = {
     title: "Referência Rápida de {from} para {to}",
     colFrom: "{from} ({fromSymbol})",
     colTo: "{to} ({toSymbol})",
+    showMore: "Mostrar todos os 100 valores",
+    showLess: "Mostrar menos",
   },
 
   printable: {
@@ -139,7 +141,7 @@ const dict = {
   },
 
   cookie: {
-    text: 'Usamos cookies para exibir anúncios via Google AdSense e analisar o tráfego do site. Ao clicar em "Aceitar", você consente com o uso de cookies.',
+    text: 'Usamos cookies para lembrar suas preferências e analisar o tráfego do site. Ao clicar em "Aceitar", você concorda com nosso uso de cookies.',
     learnMore: "Saiba mais sobre nossa política de cookies e privacidade",
   },
 
@@ -150,7 +152,7 @@ const dict = {
       "Saiba mais sobre o ConvertLive — uma ferramenta de conversão de unidades rápida e gratuita.",
     heading: "Sobre o ConvertLive",
     p1: "O ConvertLive é uma ferramenta de conversão de unidades rápida e gratuita, criada para uso diário. Nosso foco é converter entre unidades imperiais e métricas — as necessidades de conversão mais comuns para culinária, viagens, projetos DIY, monitoramento de fitness e muito mais.",
-    p2: "Diferente de outros sites de conversão, mantemos tudo limpo: sem anúncios intrusivos, sem interfaces confusas, apenas resultados instantâneos. Insira um valor em qualquer lado e veja a conversão imediatamente.",
+    p2: "Diferente de outros sites de conversão, mantemos tudo limpo: sem pop-ups intrusivos, sem interfaces poluídas, apenas resultados instantâneos. Digite um valor em qualquer lado e veja a conversão imediatamente.",
     p3: "Todas as nossas fórmulas de conversão são baseadas em padrões internacionalmente reconhecidos. Se você encontrar algum problema, entre em contato através da nossa {contactLink}.",
     contactLinkText: "página de contato",
   },
@@ -185,14 +187,13 @@ const dict = {
     lastUpdated: "Última atualização: {date}",
     s1Title: "1. Informações que Coletamos",
     s1Body:
-      "Não coletamos informações pessoais diretamente. No entanto, nossos parceiros de publicidade (Google AdSense) e provedor de análise podem coletar dados por meio de cookies e tecnologias semelhantes.",
+      "Não coletamos informações pessoais diretamente. Os valores que você insere para conversão são processados no seu navegador e não são armazenados em nossos servidores.",
     s2Title: "2. Cookies",
     s2Body:
-      "Usamos cookies para exibir anúncios via Google AdSense. O Google usa cookies para veicular anúncios com base em suas visitas anteriores a este site e outros sites. Você pode desativar a publicidade personalizada visitando {adsSettingsLink}.",
-    adsSettings: "Configurações de Anúncios do Google",
-    s3Title: "3. Google AdSense",
+      "Usamos cookies e armazenamento do navegador para lembrar suas preferências, como idioma, tema e favoritos salvos. Podemos usar um serviço de análise para entender como os visitantes usam o site. Esses cookies não contêm informações pessoais.",
+    s3Title: "3. Análise",
     s3Body:
-      "O Google, como fornecedor terceirizado, usa cookies para veicular anúncios neste site. O uso do cookie DART pelo Google permite que ele veicule anúncios com base na sua visita a este site e outros sites. Você pode desativar o cookie DART na política de privacidade da rede de conteúdo e anúncios do Google.",
+      "Podemos usar um serviço de análise de sites para contar visitas e entender quais páginas são mais úteis. Os dados são coletados de forma agregada e não identificam visitantes individuais. Você pode controlar ou desativar os cookies nas configurações do seu navegador.",
     s4Title: "4. Dados que Não Coletamos",
     s4Body:
       "Não exigimos contas de usuário. Não armazenamos valores de conversão, consultas de pesquisa ou qualquer informação pessoalmente identificável em nossos servidores.",
@@ -259,6 +260,13 @@ const dict = {
     popularPoundsToKg: "Libras para kg",
     popularFtoC: "°F para °C",
     popularCupsToMl: "Xícaras para ml",
+  },
+  articles: {
+    articlesTitle: "Guias e artigos de conversão",
+    articlesDescription:
+      "Guias gratuitos para entender as conversões de unidades — sistema métrico vs imperial, medidas de cozinha, conversões de viagem e muito mais.",
+    relatedArticles: "Artigos relacionados",
+    relatedTools: "Conversores relacionados",
   },
 } as const;
 

@@ -115,6 +115,8 @@ const dict = {
     title: "{from} to {to} Quick Reference",
     colFrom: "{from} ({fromSymbol})",
     colTo: "{to} ({toSymbol})",
+    showMore: "Show all 100 values",
+    showLess: "Show fewer",
   },
 
   printable: {
@@ -139,7 +141,7 @@ const dict = {
   },
 
   cookie: {
-    text: 'We use cookies to serve ads via Google AdSense and analyze site traffic. By clicking "Accept," you consent to our use of cookies.',
+    text: 'We use cookies to remember your preferences and analyze site traffic. By clicking "Accept," you consent to our use of cookies.',
     learnMore: "Learn more about our cookie and privacy policy",
   },
 
@@ -150,7 +152,7 @@ const dict = {
       "Learn about ConvertLive — a fast, free unit conversion tool.",
     heading: "About ConvertLive",
     p1: "ConvertLive is a fast, free unit conversion tool built for everyday use. We focus on converting between imperial and metric units — the most common conversion needs for cooking, travel, DIY projects, fitness tracking, and more.",
-    p2: "Unlike other converter sites, we keep things clean: no intrusive ads, no cluttered interfaces, just instant results. Enter a value on either side and see the conversion immediately.",
+    p2: "Unlike other converter sites, we keep things clean: no intrusive popups, no cluttered interfaces, just instant results. Enter a value on either side and see the conversion immediately.",
     p3: "All our conversion formulas are based on internationally recognized standards. If you spot any issues, please reach out via our {contactLink}.",
     contactLinkText: "contact page",
   },
@@ -185,14 +187,13 @@ const dict = {
     lastUpdated: "Last updated: {date}",
     s1Title: "1. Information We Collect",
     s1Body:
-      "We do not collect personal information directly. However, our advertising partners (Google AdSense) and analytics provider may collect data through cookies and similar technologies.",
+      "We do not collect personal information directly. Values you enter for conversion are processed in your browser and are not stored on our servers.",
     s2Title: "2. Cookies",
     s2Body:
-      "We use cookies to display advertisements via Google AdSense. Google uses cookies to serve ads based on your prior visits to our site and other sites. You may opt out of personalized advertising by visiting {adsSettingsLink}.",
-    adsSettings: "Google Ads Settings",
-    s3Title: "3. Google AdSense",
+      "We use cookies and browser storage to remember your preferences, such as your language, theme, and saved favorites. We may use an analytics service to understand how visitors use the site. These cookies do not contain personal information.",
+    s3Title: "3. Analytics",
     s3Body:
-      "Google, as a third-party vendor, uses cookies to serve ads on this site. Google’s use of the DART cookie enables it to serve ads based on your visit to this site and other sites. You may opt out of the DART cookie at the Google ad and content network privacy policy.",
+      "We may use a website analytics service to count visits and understand which pages are most useful. Data is collected in aggregate and does not identify individual visitors. You can control or disable cookies in your browser settings.",
     s4Title: "4. Data We Do Not Collect",
     s4Body:
       "We do not require user accounts. We do not store conversion values, search queries, or any personally identifiable information on our servers.",
@@ -261,6 +262,14 @@ const dict = {
     popularPoundsToKg: "Pounds to kg",
     popularFtoC: "°F to °C",
     popularCupsToMl: "Cups to ml",
+  },
+
+  articles: {
+    articlesTitle: "Conversion Guides & Articles",
+    articlesDescription:
+      "Free guides to help you understand unit conversions — metric vs imperial, cooking measurements, travel conversions, and more.",
+    relatedArticles: "Related Articles",
+    relatedTools: "Related Converters",
   },
 } as const;
 

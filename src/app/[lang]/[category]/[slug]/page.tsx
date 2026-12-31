@@ -27,7 +27,6 @@ import FaqSection from "@/components/common/faq-section";
 import RelatedTools from "@/components/common/related-tools";
 import RecentConversions from "@/components/converter/recent-conversions";
 import ConverterTabs from "@/components/converter/converter-tabs";
-import AdUnit from "@/components/ads/ad-unit";
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -48,6 +47,8 @@ export async function generateStaticParams() {
   }
   return params;
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
@@ -165,8 +166,6 @@ export default async function ConversionPage({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <AdUnit slot="bannerTop" />
-
       <div>
         <div className="flex items-center gap-3">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
@@ -205,7 +204,6 @@ export default async function ConversionPage({
         lang={lang as Locale}
       />
 
-      <AdUnit slot="rectangleMid" />
       <Separator />
 
       <ConversionTable
@@ -214,7 +212,13 @@ export default async function ConversionPage({
           from: { ...pair.from, name: fromName },
           to: { ...pair.to, name: toName },
         }}
-        dict={dict}
+        labels={{
+          title: dict.table.title,
+          colFrom: dict.table.colFrom,
+          colTo: dict.table.colTo,
+          showMore: dict.table.showMore,
+          showLess: dict.table.showLess,
+        }}
       />
 
       <Separator />
@@ -228,7 +232,6 @@ export default async function ConversionPage({
         dict={dict}
       />
 
-      <AdUnit slot="rectangleBottom" />
       <Separator />
 
       <RelatedTools pairs={related} dict={dict} lang={lang as Locale} />

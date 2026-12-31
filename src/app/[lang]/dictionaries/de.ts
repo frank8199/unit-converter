@@ -115,6 +115,8 @@ const dict = {
     title: "{from} zu {to} Schnellreferenz",
     colFrom: "{from} ({fromSymbol})",
     colTo: "{to} ({toSymbol})",
+    showMore: "Alle 100 Werte anzeigen",
+    showLess: "Weniger anzeigen",
   },
 
   printable: {
@@ -139,7 +141,7 @@ const dict = {
   },
 
   cookie: {
-    text: 'Wir verwenden Cookies, um Anzeigen über Google AdSense zu schalten und den Website-Traffic zu analysieren. Durch Klicken auf "Akzeptieren" stimmen Sie der Verwendung von Cookies zu.',
+    text: 'Wir verwenden Cookies, um Ihre Präferenzen zu speichern und den Website-Verkehr zu analysieren. Durch Klicken auf "Akzeptieren" stimmen Sie unserer Verwendung von Cookies zu.',
     learnMore: "Erfahren Sie mehr über unsere Cookie- und Datenschutzrichtlinie",
   },
 
@@ -150,7 +152,7 @@ const dict = {
       "Erfahren Sie mehr über ConvertLive — ein schnelles, kostenloses Einheitenumrechnungstool.",
     heading: "Über ConvertLive",
     p1: "ConvertLive ist ein schnelles, kostenloses Einheitenumrechnungstool für den täglichen Gebrauch. Wir konzentrieren uns auf die Umrechnung zwischen imperialen und metrischen Einheiten — die häufigsten Umrechnungsbedürfnisse für Kochen, Reisen, Heimwerkerprojekte, Fitness-Tracking und mehr.",
-    p2: "Im Gegensatz zu anderen Umrechnerseiten halten wir es sauber: keine aufdringliche Werbung, keine überladenen Oberflächen, nur sofortige Ergebnisse. Geben Sie auf einer der beiden Seiten einen Wert ein und sehen Sie sofort die Umrechnung.",
+    p2: "Im Gegensatz zu anderen Umrechnungsseiten halten wir es sauber: keine aufdringlichen Pop-ups, keine überladenen Oberflächen, nur sofortige Ergebnisse. Geben Sie auf einer der beiden Seiten einen Wert ein und sehen Sie sofort die Umrechnung.",
     p3: "Alle unsere Umrechnungsformeln basieren auf international anerkannten Standards. Wenn Sie Probleme bemerken, kontaktieren Sie uns bitte über unsere {contactLink}.",
     contactLinkText: "Kontaktseite",
   },
@@ -185,14 +187,13 @@ const dict = {
     lastUpdated: "Zuletzt aktualisiert: {date}",
     s1Title: "1. Welche Informationen wir sammeln",
     s1Body:
-      "Wir erfassen keine personenbezogenen Daten direkt. Unsere Werbepartner (Google AdSense) und unser Analyseanbieter können jedoch Daten durch Cookies und ähnliche Technologien sammeln.",
+      "Wir erfassen keine personenbezogenen Daten direkt. Werte, die Sie zur Umrechnung eingeben, werden in Ihrem Browser verarbeitet und nicht auf unseren Servern gespeichert.",
     s2Title: "2. Cookies",
     s2Body:
-      "Wir verwenden Cookies, um Werbung über Google AdSense anzuzeigen. Google verwendet Cookies, um Anzeigen basierend auf Ihren früheren Besuchen auf unserer Seite und anderen Seiten zu schalten. Sie können personalisierte Werbung deaktivieren, indem Sie {adsSettingsLink} besuchen.",
-    adsSettings: "Google Anzeigeneinstellungen",
-    s3Title: "3. Google AdSense",
+      "Wir verwenden Cookies und den Browserspeicher, um Ihre Präferenzen zu speichern, z. B. Sprache, Theme und gespeicherte Favoriten. Wir können einen Analysedienst nutzen, um zu verstehen, wie Besucher die Website verwenden. Diese Cookies enthalten keine personenbezogenen Daten.",
+    s3Title: "3. Analyse",
     s3Body:
-      "Google verwendet als Drittanbieter Cookies, um Anzeigen auf dieser Website zu schalten. Die Verwendung des DART-Cookies durch Google ermöglicht es, Anzeigen basierend auf Ihrem Besuch dieser und anderer Websites zu schalten. Sie können das DART-Cookie in den Datenschutzbestimmungen des Google-Anzeigen- und Content-Netzwerks deaktivieren.",
+      "Wir können einen Web-Analysedienst nutzen, um Besuche zu zählen und zu verstehen, welche Seiten am nützlichsten sind. Die Daten werden aggregiert erhoben und identifizieren einzelne Besucher nicht. Sie können Cookies in den Einstellungen Ihres Browsers steuern oder deaktivieren.",
     s4Title: "4. Daten, die wir nicht sammeln",
     s4Body:
       "Wir benötigen keine Benutzerkonten. Wir speichern keine Umrechnungswerte, Suchanfragen oder personenbezogenen Daten auf unseren Servern.",
@@ -259,6 +260,13 @@ const dict = {
     popularPoundsToKg: "Pfund in kg",
     popularFtoC: "°F in °C",
     popularCupsToMl: "Tassen in ml",
+  },
+  articles: {
+    articlesTitle: "Umrechnungs-Guides und Artikel",
+    articlesDescription:
+      "Kostenlose Anleitungen zum Verständnis von Einheitenumrechnungen — metrisch vs. imperial, Kochmaße, Reiseumrechnungen und mehr.",
+    relatedArticles: "Verwandte Artikel",
+    relatedTools: "Verwandte Umrechner",
   },
 } as const;
 

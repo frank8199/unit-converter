@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect, useId } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -19,6 +18,51 @@ import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { addRecent } from "./recent-conversions";
 import ComparisonGauge from "./comparison-gauge";
 
+/** Parse a display string (may contain thousand separators) into a number. */
+function toNum(s: string): number {
+  const t = s.replace(/,/g, "").trim();
+  return t === "" ? NaN : Number(t);
+}
+
+function getUrlState(): { rawValue: string | null; decimal: number | null } {
+  if (typeof window === "undefined") {
+    return { rawValue: null, decimal: null };
+  }
+
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const searchParams = new URLSearchParams(window.location.search);
+  const decimalRaw = hashParams.get("dec") ?? searchParams.get("dec");
+  const parsedDecimal = decimalRaw === null ? NaN : Number(decimalRaw);
+
+  return {
+    rawValue: hashParams.get("value") ?? searchParams.get("value"),
+    decimal:
+      Number.isInteger(parsedDecimal) && parsedDecimal >= 0 && parsedDecimal <= 6
+        ? parsedDecimal
+        : null,
+  };
+}
+
+function replaceCalculatorUrl(value: string, decimal: number, initialDecimal: number) {
+  if (typeof window === "undefined") return;
+
+  const params = new URLSearchParams();
+  if (value) params.set("value", value);
+  if (decimal !== initialDecimal) params.set("dec", String(decimal));
+
+  const searchParams = new URLSearchParams(window.location.search);
+  searchParams.delete("value");
+  searchParams.delete("dec");
+  const remainingSearch = searchParams.toString();
+  const hash = params.toString();
+  const nextUrl =
+    window.location.pathname +
+    (remainingSearch ? `?${remainingSearch}` : "") +
+    (hash ? `#${hash}` : "");
+
+  window.history.replaceState(null, "", nextUrl);
+}
+
 interface DualInputProps {
   pair: ConversionPair;
   categoryId: string;
@@ -35,25 +79,16 @@ export default function DualInput({
   initialDecimal = 4,
   dict,
 }: DualInputProps) {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-
-  const [leftValue, setLeftValue] = useState<string>(() => {
-    if (initialValue !== undefined) return String(initialValue);
-    const v = searchParams.get("value");
-    return v || "";
-  });
-  const [rightValue, setRightValue] = useState<string>(() => {
-    if (initialValue !== undefined)
-      return formatNumber(doConvert(initialValue, pair), initialDecimal);
-    const v = searchParams.get("value");
-    if (v) return formatNumber(doConvert(Number(v), pair), initialDecimal);
-    return "";
-  });
-
-  const [decimal, setDecimal] = useState(
-    () => Number(searchParams.get("dec") ?? initialDecimal)
+  const [leftValue, setLeftValue] = useState<string>(() =>
+    initialValue !== undefined ? String(initialValue) : ""
   );
+  const [rightValue, setRightValue] = useState<string>(() =>
+    initialValue !== undefined
+      ? formatNumber(doConvert(initialValue, pair), initialDecimal)
+      : ""
+  );
+
+  const [decimal, setDecimal] = useState(initialDecimal);
 
   const leftRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -72,57 +107,75 @@ export default function DualInput({
     });
   }, [pair.id, categoryId, pair.from.name, pair.to.name, pair.from.symbol, pair.to.symbol]);
 
-  const buildUrl = useCallback(
-    (value: string, dec: number) => {
-      const params = new URLSearchParams();
-      if (value) params.set("value", String(value));
-      if (dec !== initialDecimal) params.set("dec", String(dec));
-      const qs = params.toString();
-      router.replace(qs ? `?${qs}` : "", { scroll: false });
-    },
-    [router, initialDecimal]
-  );
+  const applyUrlState = useCallback(() => {
+    const { rawValue, decimal: urlDecimal } = getUrlState();
+    const nextDecimal = urlDecimal ?? initialDecimal;
+    setDecimal(nextDecimal);
+
+    if (!rawValue) return;
+    const num = toNum(rawValue);
+    if (Number.isNaN(num)) return;
+
+    setLeftValue(rawValue);
+    setRightValue(formatNumber(doConvert(num, pair), nextDecimal));
+  }, [initialDecimal, pair]);
+
+  useEffect(() => {
+    applyUrlState();
+  }, [applyUrlState]);
+
+  useEffect(() => {
+    window.addEventListener("popstate", applyUrlState);
+    window.addEventListener("hashchange", applyUrlState);
+    return () => {
+      window.removeEventListener("popstate", applyUrlState);
+      window.removeEventListener("hashchange", applyUrlState);
+    };
+  }, [applyUrlState]);
 
   const updateLeft = useCallback(
     (value: string) => {
       setLeftValue(value);
-      if (value === "" || isNaN(Number(value))) {
+      const num = toNum(value);
+      if (isNaN(num)) {
         setRightValue("");
-        buildUrl("", decimal);
+        replaceCalculatorUrl("", decimal, initialDecimal);
         return;
       }
-      const result = doConvert(Number(value), pair);
+      const result = doConvert(num, pair);
       setRightValue(formatNumber(result, decimal));
-      buildUrl(value, decimal);
+      replaceCalculatorUrl(String(num), decimal, initialDecimal);
     },
-    [pair, decimal, buildUrl]
+    [pair, decimal, initialDecimal]
   );
 
   const updateRight = useCallback(
     (value: string) => {
       setRightValue(value);
-      if (value === "" || isNaN(Number(value))) {
+      const num = toNum(value);
+      if (isNaN(num)) {
         setLeftValue("");
-        buildUrl("", decimal);
+        replaceCalculatorUrl("", decimal, initialDecimal);
         return;
       }
-      const result = doReverse(Number(value), pair);
+      const result = doReverse(num, pair);
       setLeftValue(formatNumber(result, decimal));
-      buildUrl(formatNumber(result, decimal), decimal);
+      replaceCalculatorUrl(String(num), decimal, initialDecimal);
     },
-    [pair, decimal, buildUrl]
+    [pair, decimal, initialDecimal]
   );
 
   const handleDecimalChange = (val: string | null) => {
     if (val === null) return;
     const d = Number(val);
     setDecimal(d);
-    if (leftValue && !isNaN(Number(leftValue))) {
-      setRightValue(formatNumber(doConvert(Number(leftValue), pair), d));
+    const leftNum = toNum(leftValue);
+    if (!isNaN(leftNum)) {
+      setRightValue(formatNumber(doConvert(leftNum, pair), d));
+      replaceCalculatorUrl(String(leftNum), d, initialDecimal);
+    } else {
+      replaceCalculatorUrl("", d, initialDecimal);
     }
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("dec", String(d));
-    router.replace(`?${params.toString()}`, { scroll: false });
   };
 
   const handleCopy = async () => {
@@ -145,7 +198,7 @@ export default function DualInput({
   const handlePreset = (value: number) => {
     setLeftValue(String(value));
     setRightValue(formatNumber(doConvert(value, pair), decimal));
-    buildUrl(String(value), decimal);
+    replaceCalculatorUrl(String(value), decimal, initialDecimal);
   };
 
   const handleShare = async () => {
@@ -189,7 +242,7 @@ export default function DualInput({
             <Input
               id={leftId}
               ref={leftRef}
-              type="number"
+              type="text"
               inputMode="decimal"
               autoFocus
               placeholder={dict.common.enterValue.replace("{unit}", pair.from.name.toLowerCase())}
@@ -240,7 +293,7 @@ export default function DualInput({
           <div className="flex items-center gap-2">
             <Input
               id={rightId}
-              type="number"
+              type="text"
               inputMode="decimal"
               placeholder={dict.common.enterValue.replace("{unit}", pair.to.name.toLowerCase())}
               value={rightValue}
@@ -254,12 +307,12 @@ export default function DualInput({
         </div>
       </div>
 
-      {leftValue && rightValue && !isNaN(Number(leftValue)) && !isNaN(Number(rightValue)) && (
+      {!isNaN(toNum(leftValue)) && !isNaN(toNum(rightValue)) && (
         <ComparisonGauge
-          leftValue={Number(leftValue)}
+          leftValue={toNum(leftValue)}
           leftSymbol={pair.from.symbol}
           leftSystem={pair.from.system}
-          rightValue={Number(rightValue)}
+          rightValue={toNum(rightValue)}
           rightSymbol={pair.to.symbol}
           rightSystem={pair.to.system}
         />

@@ -115,6 +115,8 @@ const dict = {
     title: "{from} 轉 {to} 快速參考",
     colFrom: "{from}（{fromSymbol}）",
     colTo: "{to}（{toSymbol}）",
+    showMore: "顯示全部 100 個值",
+    showLess: "收合",
   },
 
   printable: {
@@ -139,7 +141,7 @@ const dict = {
   },
 
   cookie: {
-    text: '我們使用 cookie 透過 Google AdSense 投放廣告並分析網站流量。點擊「接受」，即表示您同意我們使用 cookie。',
+    text: '我們使用 cookie 記住您的偏好設定並分析網站流量。點擊「接受」，即表示您同意我們使用 cookie。',
     learnMore: "了解更多關於我們的 cookie 和隱私政策",
   },
 
@@ -150,7 +152,7 @@ const dict = {
       "了解 ConvertLive — 一款快速、免費的單位轉換工具。",
     heading: "關於 ConvertLive",
     p1: "ConvertLive 是一款快速、免費的單位轉換工具，專為日常使用而設計。我們專注於英制和公制單位之間的轉換 — 滿足烹飪、旅行、DIY 項目、健身追蹤等最常見的轉換需求。",
-    p2: "與其他轉換網站不同，我們保持簡潔：沒有侵入性廣告，沒有雜亂的界面，只有即時結果。在任一側輸入數值，即可立即看到轉換結果。",
+    p2: "與其他轉換網站不同，我們保持簡潔：沒有侵入式彈窗，沒有雜亂的介面，只有即時的結果。在任一側輸入數值，即可立即看到轉換結果。",
     p3: "我們所有的換算公式均基於國際公認的標準。如果您發現任何問題，請通過我們的{contactLink}與我們聯繫。",
     contactLinkText: "聯絡頁面",
   },
@@ -185,14 +187,13 @@ const dict = {
     lastUpdated: "最後更新：{date}",
     s1Title: "1. 我們收集的資訊",
     s1Body:
-      "我們不直接收集個人資訊。然而，我們的廣告合作夥伴（Google AdSense）和分析提供商可能通過 cookie 和類似技術收集資料。",
+      "我們不直接收集個人資訊。您為轉換輸入的數值會在您的瀏覽器中處理，不會儲存在我們的伺服器上。",
     s2Title: "2. Cookie",
     s2Body:
-      "我們使用 cookie 通過 Google AdSense 顯示廣告。Google 使用 cookie 根據您先前造訪本網站及其他網站的情況來投放廣告。您可以前往 {adsSettingsLink} 選擇退出個人化廣告。",
-    adsSettings: "Google 廣告設定",
-    s3Title: "3. Google AdSense",
+      "我們使用 cookie 和瀏覽器儲存來記住您的偏好設定，例如語言、主題和已儲存的收藏。我們可能使用分析服務來了解訪客如何使用本網站。這些 cookie 不包含個人資訊。",
+    s3Title: "3. 統計分析",
     s3Body:
-      "Google 作為第三方供應商，使用 cookie 在本網站上投放廣告。Google 使用 DART cookie 根據您造訪本網站及其他網站的情況來投放廣告。您可以在 Google 廣告和內容網路隱私政策中選擇退出 DART cookie。",
+      "我們可能使用網站分析服務來計算造訪次數並了解哪些頁面最有用。資料以彙總形式收集，不會識別個別訪客。您可以在瀏覽器設定中控制或停用 cookie。",
     s4Title: "4. 我們不收集的資料",
     s4Body:
       "我們不要求使用者帳戶。我們不會在伺服器上儲存轉換數值、搜尋查詢或任何個人身份識別資訊。",
@@ -259,6 +260,13 @@ const dict = {
     popularPoundsToKg: "磅轉公斤",
     popularFtoC: "°F 轉 °C",
     popularCupsToMl: "杯轉毫升",
+  },
+  articles: {
+    articlesTitle: "換算指南與文章",
+    articlesDescription:
+      "免費指南，幫助您理解單位換算——公制與英制、烹飪計量、旅行換算等。",
+    relatedArticles: "相關文章",
+    relatedTools: "相關換算工具",
   },
 } as const;
 
