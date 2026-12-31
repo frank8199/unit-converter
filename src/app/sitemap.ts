@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllPairs } from "@/lib/conversions/registry";
 import { sceneCategories } from "@/lib/site-config";
 import { conversionRegistry } from "@/lib/conversions/registry";
+import { articlesSlugs } from "@/lib/articles";
 import { locales } from "./[lang]/dictionaries";
 import { alternatesLanguages } from "@/lib/i18n-utils";
 
@@ -11,7 +12,7 @@ function sitemapEntry(
   changeFrequency: "weekly" | "monthly",
 ): MetadataRoute.Sitemap {
   return locales.map((lang) => ({
-    url: `https://convertlive.org/${lang}${path}`,
+    url: `https://www.convertlive.org/${lang}${path}`,
     lastModified: new Date(),
     changeFrequency,
     priority,
@@ -29,6 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push(...sitemapEntry("/contact", 0.3, "monthly"));
   entries.push(...sitemapEntry("/privacy", 0.3, "monthly"));
   entries.push(...sitemapEntry("/terms", 0.3, "monthly"));
+
+  entries.push(...sitemapEntry("/articles", 0.7, "weekly"));
+  for (const slug of articlesSlugs) {
+    entries.push(...sitemapEntry(`/articles/${slug}`, 0.8, "monthly"));
+  }
 
   for (const s of sceneCategories) {
     entries.push(...sitemapEntry(`/${s.id}`, 0.7, "weekly"));

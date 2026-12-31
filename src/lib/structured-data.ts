@@ -19,13 +19,24 @@ export function jsonLdBreadcrumb(items: BreadcrumbItem[]) {
 }
 
 export function jsonLdOrganization() {
-  return {
+  const org: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: `${siteConfig.url}${siteConfig.ogImage}`,
     description: siteConfig.description,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: siteConfig.contactEmail,
+      url: `${siteConfig.url}/contact`,
+    },
   };
+  if (siteConfig.socialProfiles.length > 0) {
+    org.sameAs = siteConfig.socialProfiles;
+  }
+  return org;
 }
 
 export function jsonLdWebSite() {
@@ -35,6 +46,11 @@ export function jsonLdWebSite() {
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: `${siteConfig.url}${siteConfig.ogImage}`,
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -61,10 +77,6 @@ export function jsonLdWebPage(url: string, name: string, description: string) {
       name: siteConfig.name,
       url: siteConfig.url,
     },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [],
-    } as Record<string, unknown>,
   };
 }
 
@@ -95,6 +107,76 @@ export function jsonLdContactPage(lang: string, name: string, description: strin
       name: siteConfig.name,
       url: siteConfig.url,
     },
+  };
+}
+
+export function jsonLdArticle(opts: {
+  title: string;
+  description: string;
+  url: string;
+  lang: string;
+  datePublished: string;
+  dateModified?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: opts.title,
+    description: opts.description,
+    url: opts.url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": opts.url,
+    },
+    inLanguage: opts.lang,
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified ?? opts.datePublished,
+    author: {
+      "@type": "Organization",
+      name: siteConfig.author.name,
+      url: siteConfig.author.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}${siteConfig.ogImage}`,
+      },
+    },
+  };
+}
+
+// Marks passages suitable for text-to-speech (Siri/Alexa/Google Assistant).
+export function jsonLdSpeakable(
+  sections: { heading: string; body: string }[],
+  summary?: string
+) {
+  const selectors: string[] = [];
+  if (summary) selectors.push("#direct-answer");
+  sections.slice(0, 3).forEach((_, i) => selectors.push(`#speakable-${i}`));
+  return {
+    "@context": "https://schema.org",
+    "@type": ["WebPage", "SpeakableSpecification"],
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [selectors.join(", ")],
+    },
+  };
+}
+
+export function jsonLdFAQPage(questions: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: q.answer,
+      },
+    })),
   };
 }
 

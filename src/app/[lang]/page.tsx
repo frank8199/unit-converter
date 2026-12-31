@@ -7,7 +7,7 @@ import {
   tUnitName,
 } from "@/lib/translations";
 import { alternatesLanguages } from "@/lib/i18n-utils";
-import { jsonLdBreadcrumb, jsonLdWebPage } from "@/lib/structured-data";
+import { jsonLdWebPage } from "@/lib/structured-data";
 import { Button } from "@/components/ui/button";
 import FavoriteConversions from "@/components/converter/favorite-conversions";
 import {
@@ -127,14 +127,6 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLdWebPage(homePath, pageTitle, pageDesc)),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            jsonLdBreadcrumb([{ name: dict.common.home, href: homePath }])
-          ),
         }}
       />
       <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">

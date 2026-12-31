@@ -56,19 +56,11 @@ export const siteConfig = {
   tagline: "Imperial ↔ Metric, Instantly",
   description:
     "Free, fast unit converter for everyday use. Convert inches to cm, pounds to kg, Fahrenheit to Celsius, cups to ml, and more.",
-  url: "https://convertlive.org",
+  url: "https://www.convertlive.org",
   ogImage: "/og-image.png",
+  author: { name: "ConvertLive Team", url: "https://www.convertlive.org/about" },
+  contactEmail: "hello@convertlive.org",
+  socialProfiles: [] as string[],
 };
-
-export const ADSENSE_CONFIG = {
-  clientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "",
-  enabled: process.env.NODE_ENV === "production",
-  slots: {
-    bannerTop: process.env.NEXT_PUBLIC_AD_SLOT_BANNER || "",
-    rectangleMid: process.env.NEXT_PUBLIC_AD_SLOT_RECTANGLE_MID || "",
-    rectangleBottom: process.env.NEXT_PUBLIC_AD_SLOT_RECTANGLE_BOTTOM || "",
-    sidebarSticky: process.env.NEXT_PUBLIC_AD_SLOT_SIDEBAR || "",
-  },
-} as const;
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "";

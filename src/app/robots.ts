@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://convertlive.org/sitemap.xml",
+    sitemap: "https://www.convertlive.org/sitemap.xml",
   };
 }

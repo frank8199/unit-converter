@@ -88,6 +88,11 @@ export default function Footer({ lang, dict }: FooterProps) {
                   {nav.termsOfService}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${lang}/articles`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {(dict.articles as Record<string, string>).articlesTitle ?? "Guides"}
+                </Link>
+              </li>
             </ul>
           </div>
 

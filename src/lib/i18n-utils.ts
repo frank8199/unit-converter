@@ -13,5 +13,6 @@ export function alternatesLanguages(path: string): Record<string, string> {
   for (const l of locales) {
     langs[l] = `${siteConfig.url}${localizedPath(l, path)}`;
   }
+  langs["x-default"] = `${siteConfig.url}${localizedPath("en", path)}`;
   return langs;
 }

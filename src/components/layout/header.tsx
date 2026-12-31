@@ -51,6 +51,11 @@ export default function Header({ lang, dict }: HeaderProps) {
                 </Button>
               </Link>
             ))}
+            <Link href={`/${lang}/articles`}>
+              <Button variant="ghost" size="sm" className="text-sm whitespace-nowrap">
+                {(dict.articles as Record<string, string>).articlesTitle ?? "Guides"}
+              </Button>
+            </Link>
             <Link href={`/${lang}/favorites`}>
               <Button
                 variant="ghost"
@@ -168,6 +173,13 @@ export default function Header({ lang, dict }: HeaderProps) {
                   </Link>
                 ))}
                 <Separator className="my-2" />
+                <Link
+                  href={`/${lang}/articles`}
+                  onClick={() => setOpen(false)}
+                  className="py-2 text-sm font-medium hover:text-primary"
+                >
+                  {(dict.articles as Record<string, string>).articlesTitle ?? "Guides"}
+                </Link>
                 <Link
                   href={`/${lang}/favorites`}
                   onClick={() => setOpen(false)}

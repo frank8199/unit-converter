@@ -84,20 +84,7 @@ export default async function PrivacyPage({
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-foreground">{dict.privacy.s2Title}</h2>
-          <p>
-            {(() => {
-              const [before, after] = dict.privacy.s2Body.split("{adsSettingsLink}");
-              return (
-                <>
-                  {before}
-                  <a href="https://adssettings.google.com" className="underline hover:text-foreground" target="_blank" rel="noopener noreferrer">
-                    {dict.privacy.adsSettings}
-                  </a>
-                  {after}
-                </>
-              );
-            })()}
-          </p>
+          <p>{dict.privacy.s2Body}</p>
         </section>
 
         <section className="space-y-2">

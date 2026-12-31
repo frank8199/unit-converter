@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import FlagIcon from "./flag-icon";
 
 type Locale = "en" | "fr" | "es" | "de" | "ja" | "zh" | "ko" | "ar" | "hi" | "ru" | "pt" | "it" | "zh-TW";
 
@@ -51,7 +52,8 @@ export default function LangSwitcher({ lang }: { lang: Locale }) {
         aria-expanded={open}
         aria-haspopup="listbox"
       >
-        {langLabels[lang]}
+        <FlagIcon locale={lang} className="h-3.5 w-[21px]" />
+        <span className="leading-none">{langLabels[lang]}</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="12"
@@ -68,16 +70,17 @@ export default function LangSwitcher({ lang }: { lang: Locale }) {
         </svg>
       </button>
       {open && (
-        <div className="absolute end-0 top-full mt-1 bg-background border rounded-lg shadow-lg z-50 min-w-[140px] py-1">
+        <div className="absolute end-0 top-full mt-1 bg-background border rounded-lg shadow-lg z-50 min-w-[150px] py-1">
           {allLocales.map((locale) => (
             <Link
               key={locale}
               href={`/${locale}${pathWithoutLang === "/" ? "" : pathWithoutLang}`}
               onClick={() => setOpen(false)}
-              className={`block px-3 py-1.5 text-sm hover:bg-muted transition-colors ${
+              className={`flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-muted transition-colors ${
                 locale === lang ? "font-semibold bg-muted/50" : ""
               }`}
             >
+              <FlagIcon locale={locale} className="h-3.5 w-[21px]" />
               {langLabels[locale]}
             </Link>
           ))}
