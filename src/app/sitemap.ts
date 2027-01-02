@@ -6,6 +6,9 @@ import { articlesSlugs } from "@/lib/articles";
 import { locales } from "./[lang]/dictionaries";
 import { alternatesLanguages } from "@/lib/i18n-utils";
 
+// Required for `output: "export"` so sitemap.xml is emitted as a static file.
+export const dynamic = "force-static";
+
 function sitemapEntry(
   path: string,
   priority: number,
